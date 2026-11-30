@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "ICTApp – ICT Club Management System",
+  "short_name": "ICTApp",
+  "description": "Absensi, kas, event, dan kursus ICT Club SMKN 2 Cikarang Barat",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#dcecff",
+  "theme_color": "#103b68",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "assets/app-icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icons/ict-logo-badge.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
