@@ -987,6 +987,56 @@
       line-height: 1.6;
     }
 
+    /* Structure loading / error / empty states */
+    .structure-state {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 32px 20px;
+      color: var(--muted);
+      font-size: .88rem;
+      text-align: center;
+    }
+
+    .structure-state i {
+      font-size: 1.8rem;
+      color: var(--blue);
+    }
+
+    .structure-state.loading i {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .structure-state p {
+      margin: 0;
+    }
+
+    .structure-state .btn-retry {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 6px;
+      padding: 9px 16px;
+      border: none;
+      border-radius: 13px;
+      background: var(--navy);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .structure-state .btn-retry:hover {
+      background: var(--blue-dark);
+    }
+
     /* FAQ Accordion */
     .faq-list {
       display: grid;
@@ -2028,119 +2078,10 @@
           </div>
 
           <div class="structure" id="structure-grid">
-            <p class="structure-group" data-group="inti">Pengurus inti</p>
-
-            <button class="structure-item lead" type="button" data-group="inti" data-member-id="ketua-umum"
-              data-photo="assets/team/ketua-umum.jpg" data-fallback="bi-star-fill" data-name="Aditya Wijaya"
-              data-role="Ketua Umum"
-              data-quote="Setiap perjalanan membutuhkan arah, dan setiap perubahan membutuhkan seseorang yang berani mengambil langkah. Dengan semangat kepemimpinan, komitmen, dan kebersamaan, siap membawa ICT Club menjadi wadah yang terus berkembang, berinovasi, dan menciptakan ruang kolaborasi bagi seluruh anggotanya."
-              data-motto="Lead the Change, Create the Future." aria-label="Lihat profil Aditya Wijaya">
-              <span class="avatar"><img src="assets/team/ketua-umum.jpg" alt="Foto Aditya Wijaya, Ketua Umum ICT Club"
-                  loading="lazy" onerror="this.parentNode.innerHTML='<i class=&quot;bi bi-star-fill&quot;></i>'"></span>
-              <span class="structure-info">
-                <span class="role-badge">Inti</span>
-                <strong>Ketua Umum</strong>
-                <span class="member-names">Aditya Wijaya</span>
-              </span>
-              <span class="structure-action" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
-            </button>
-
-            <button class="structure-item lead" type="button" data-group="inti" data-member-id="wakil-ketua"
-              data-photo="assets/team/wakil-ketua.jpg" data-fallback="bi-star-half" data-name="Annisa Nur Denaya"
-              data-role="Wakil Ketua Umum"
-              data-quote="Pemimpin bukan hanya tentang memberi arahan, tetapi juga tentang menjadi penggerak dan penghubung dalam sebuah organisasi. Dengan semangat, tanggung jawab, dan kerja sama, siap mendampingi setiap langkah organisasi serta menjadi bagian dari perjalanan ICT Club untuk terus berkembang."
-              data-motto="Lead with purpose, grow together!" aria-label="Lihat profil Annisa Nur Denaya">
-              <span class="avatar"><img src="assets/team/wakil-ketua.jpg"
-                  alt="Foto Annisa Nur Denaya, Wakil Ketua Umum" loading="lazy"
-                  onerror="this.parentNode.innerHTML='<i class=&quot;bi bi-star-half&quot;></i>'"></span>
-              <span class="structure-info">
-                <span class="role-badge">Inti</span>
-                <strong>Wakil Ketua Umum</strong>
-                <span class="member-names">Annisa Nur Denaya</span>
-              </span>
-              <span class="structure-action" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
-            </button>
-
-            <button class="structure-item" type="button" data-group="inti" data-member-id="sekretaris"
-              data-photo="assets/team/sekretaris.jpg" data-fallback="bi-pencil-square"
-              data-name="Lavenia Maydhita Putri &amp; Nada Faradina Salsabilla" data-role="Sekretaris 1 dan 2"
-              data-quote="Di balik setiap langkah organisasi, ada peran penting yang menjaga semuanya tetap terarah dan terkoordinasi. Dengan ketelitian, tanggung jawab, dan kerja sama, siap menjadi bagian penting dalam menjaga administrasi serta memastikan setiap perjalanan organisasi berjalan dengan baik."
-              data-motto="Stay organized, work together, grow together!" aria-label="Lihat profil Sekretaris">
-              <span class="avatar"><img src="assets/team/sekretaris.jpg"
-                  alt="Foto Lavenia Maydhita Putri dan Nada Faradina Salsabilla" loading="lazy"
-                  onerror="this.parentNode.innerHTML='<i class=&quot;bi bi-pencil-square&quot;></i>'"></span>
-              <span class="structure-info">
-                <span class="role-badge">Administrasi</span>
-                <strong>Sekretaris</strong>
-                <span class="member-names">1. Lavenia Maydhita Putri<br>2. Nada Faradina Salsabilla</span>
-              </span>
-              <span class="structure-action" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
-            </button>
-
-            <button class="structure-item" type="button" data-group="inti" data-member-id="bendahara"
-              data-photo="assets/team/bendahara.jpg" data-fallback="bi-wallet2"
-              data-name="Alviani Tasu'ah Halwa &amp; Nesha Vania Zerlina" data-role="Bendahara 1 dan 2"
-              data-quote="Di balik setiap kegiatan organisasi, ada tanggung jawab untuk menjaga kepercayaan dan mengelola setiap amanah dengan baik. Dengan ketelitian, kejujuran, dan tanggung jawab, siap menjaga pengelolaan keuangan organisasi agar tetap transparan dan terarah."
-              data-motto="Manage with integrity, lead with responsibility!" aria-label="Lihat profil Bendahara">
-              <span class="avatar"><img src="assets/team/bendahara.jpg"
-                  alt="Foto Alviani Tasu'ah Halwa dan Nesha Vania Zerlina" loading="lazy"
-                  onerror="this.parentNode.innerHTML='<i class=&quot;bi bi-wallet2&quot;></i>'"></span>
-              <span class="structure-info">
-                <span class="role-badge">Keuangan</span>
-                <strong>Bendahara</strong>
-                <span class="member-names">1. Alviani Tasu'ah Halwa<br>2. Nesha Vania Zerlina</span>
-              </span>
-              <span class="structure-action" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
-            </button>
-
-            <p class="structure-group" data-group="divisi">Divisi</p>
-
-            <button class="structure-item" type="button" data-group="divisi" data-member-id="kadiv-dkv"
-              data-photo="assets/team/kadiv-dkv.jpg" data-fallback="bi-palette-fill" data-name="Firyal Zulfa Adha"
-              data-role="Ketua Divisi DKV"
-              data-quote="Setiap karya punya cerita, setiap ide punya cara untuk diwujudkan. Dengan kreativitas dan imajinasi, siap membawa ide-ide baru menjadi karya visual yang inspiratif, inovatif, dan penuh makna."
-              data-motto="Create with passion, design with purpose!" aria-label="Lihat profil Ketua Divisi DKV">
-              <span class="avatar"><img src="assets/team/kadiv-dkv.jpg" alt="Foto Ketua Divisi DKV" loading="lazy"
-                  onerror="this.parentNode.innerHTML='<i class=&quot;bi bi-palette-fill&quot;></i>'"></span>
-              <span class="structure-info">
-                <span class="role-badge">Divisi DKV</span>
-                <strong>Ketua Divisi DKV</strong>
-                <span class="member-names">Firyal Zulfa Adha</span>
-              </span>
-              <span class="structure-action" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
-            </button>
-
-            <button class="structure-item" type="button" data-group="divisi" data-member-id="kadiv-programming"
-              data-photo="assets/team/kadiv-programming.jpg" data-fallback="bi-code-slash" data-name="Jovian Chailie"
-              data-role="Ketua Divisi Programming"
-              data-quote="Di balik setiap baris kode, ada ide yang siap diwujudkan menjadi inovasi. Dengan kreativitas, logika, dan semangat untuk terus berkembang, siap membawa Divisi Programming menjadi ruang untuk belajar, berkarya, dan menciptakan hal baru."
-              data-motto="Think logically, create innovatively!" aria-label="Lihat profil Ketua Divisi Programming">
-              <span class="avatar"><img src="assets/team/kadiv-programming.jpg" alt="Foto Ketua Divisi Programming"
-                  loading="lazy"
-                  onerror="this.parentNode.innerHTML='<i class=&quot;bi bi-code-slash&quot;></i>'"></span>
-              <span class="structure-info">
-                <span class="role-badge">Divisi Programming</span>
-                <strong>Ketua Divisi Programming</strong>
-                <span class="member-names">Jovian Chailie</span>
-              </span>
-              <span class="structure-action" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
-            </button>
-
-            <button class="structure-item" type="button" data-group="divisi" data-member-id="kadiv-fotografi"
-              data-photo="assets/team/kadiv-fotografi.jpg" data-fallback="bi-camera-fill"
-              data-name="Arsyaputra Andhika" data-role="Ketua Divisi Fotografi"
-              data-quote="Sebuah momen bukan sekadar gambar, tetapi cerita yang tersimpan di dalamnya. Melalui sudut pandang dan kreativitas, siap mengabadikan setiap momen menjadi cerita visual yang berkesan dan penuh makna."
-              data-motto="Capture the moment, tell the story!" aria-label="Lihat profil Ketua Divisi Fotografi">
-              <span class="avatar"><img src="assets/team/kadiv-fotografi.jpg" alt="Foto Ketua Divisi Fotografi"
-                  loading="lazy"
-                  onerror="this.parentNode.innerHTML='<i class=&quot;bi bi-camera-fill&quot;></i>'"></span>
-              <span class="structure-info">
-                <span class="role-badge">Divisi Fotografi</span>
-                <strong>Ketua Divisi Fotografi</strong>
-                <span class="member-names">Arsyaputra Andhika</span>
-              </span>
-              <span class="structure-action" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
-            </button>
+            <div class="structure-state loading" id="structure-state">
+              <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+              <p>Memuat data pengurus...</p>
+            </div>
           </div>
 
           <p class="note">Ketuk kartu pengurus untuk melihat profil, kutipan, dan moto selengkapnya (gunakan panah kiri/kanan pada pratinjau).</p>
@@ -2243,7 +2184,44 @@
   </div>
 
   <script>
-    // Scroll Progress Bar
+    // ─── API Config ───────────────────────────────────────────────────────────
+    const API_BASE = 'https://api.ictclubsmkn2cikbar.web.id';
+    const MEDIA_BASE = 'https://media.ictclubsmkn2cikbar.web.id';
+    const ALLOWED_MEDIA_HOST = 'media.ictclubsmkn2cikbar.web.id';
+
+    function safeMediaUrl(imageKey) {
+      if (!imageKey || typeof imageKey !== 'string') return '';
+      // Only allow paths that resolve to the allowed media host
+      try {
+        const url = new URL(MEDIA_BASE + '/' + imageKey.replace(/^\//, ''));
+        if (url.hostname !== ALLOWED_MEDIA_HOST) return '';
+        return url.href;
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function escAttr(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    const FALLBACK_ICON_MAP = {
+      user: 'bi-person-fill',
+      users: 'bi-people-fill',
+      image: 'bi-image',
+      camera: 'bi-camera-fill'
+    };
+    function mapFallback(key) {
+      return FALLBACK_ICON_MAP[key] || 'bi-person-fill';
+    }
+
+    // ─── Scroll Progress Bar ──────────────────────────────────────────────────
     const scrollProgress = document.getElementById('scroll-progress');
     function updateScrollProgress() {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -2253,7 +2231,7 @@
     window.addEventListener('scroll', updateScrollProgress, { passive: true });
     updateScrollProgress();
 
-    // Mobile Navigation
+    // ─── Mobile Navigation ────────────────────────────────────────────────────
     const navToggle = document.getElementById('nav-toggle');
     const nav = document.getElementById('nav');
 
@@ -2281,7 +2259,7 @@
 
     window.matchMedia('(max-width: 720px)').addEventListener('change', closeNav);
 
-    // Scroll Spy
+    // ─── Scroll Spy ───────────────────────────────────────────────────────────
     const navLinks = document.querySelectorAll('.nav a[href^="#"]');
     const navSections = document.querySelectorAll('main section[id]');
     const scrollSpy = new IntersectionObserver(function (entries) {
@@ -2294,7 +2272,7 @@
     }, { rootMargin: '-30% 0px -60% 0px' });
     navSections.forEach(function (section) { scrollSpy.observe(section); });
 
-    // Scroll Reveal
+    // ─── Scroll Reveal ────────────────────────────────────────────────────────
     const revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       const revealObserver = new IntersectionObserver(function (entries, obs) {
@@ -2309,7 +2287,7 @@
       revealEls.forEach(function (el) { el.classList.add('in'); });
     }
 
-    // 3D Tilt Stage Card
+    // ─── 3D Tilt Stage Card ───────────────────────────────────────────────────
     const stageCard = document.getElementById('stage-card');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (stageCard && !reducedMotion) {
@@ -2324,7 +2302,7 @@
       });
     }
 
-    // Interactive Value Tabs
+    // ─── Interactive Value Tabs ───────────────────────────────────────────────
     const valueBtns = document.querySelectorAll('.value-btn');
     const valueDetail = document.getElementById('value-detail');
     valueBtns.forEach(function (btn) {
@@ -2338,7 +2316,7 @@
       });
     });
 
-    // Interactive Division Explorer
+    // ─── Interactive Division Explorer ────────────────────────────────────────
     const divisionData = {
       programming: {
         icon: 'bi-code-slash',
@@ -2347,7 +2325,7 @@
         desc: 'Anggota belajar menyusun struktur halaman web modern dengan HTML, CSS, dan logika dasar pemrograman hingga sesi showcase dan review proyek bersama.',
         topics: ['HTML & CSS Responsif', 'Logika Dasar', 'Proyek Web Interaktif', 'Review Karya'],
         leadId: 'kadiv-programming',
-        leadLabel: 'Profil Kadiv: Jovian Chailie'
+        leadLabel: 'Profil Kadiv: ...'
       },
       dkv: {
         icon: 'bi-palette-fill',
@@ -2356,7 +2334,7 @@
         desc: 'Fokus mengolah komposisi warna, tipografi, ilustrasi digital, dan aset publikasi yang komunikatif untuk kebutuhan kegiatan sekolah maupun proyek tim.',
         topics: ['Komposisi Warna', 'Tipografi', 'Identitas Visual', 'Ilustrasi Digital'],
         leadId: 'kadiv-dkv',
-        leadLabel: 'Profil Kadiv: Firyal Zulfa Adha'
+        leadLabel: 'Profil Kadiv: ...'
       },
       fotografi: {
         icon: 'bi-camera-fill',
@@ -2365,7 +2343,7 @@
         desc: 'Mempelajari teknik pengambilan gambar, pencahayaan alami, sudut pandang kamera, dan dokumentasi visual kreatif melalui praktik lapangan.',
         topics: ['Segitiga Eksposur', 'Pencahayaan', 'Komposisi & Angle', 'Dokumentasi Event'],
         leadId: 'kadiv-fotografi',
-        leadLabel: 'Profil Kadiv: Arsyaputra Andhika'
+        leadLabel: 'Profil Kadiv: ...'
       }
     };
 
@@ -2407,34 +2385,46 @@
       });
     });
 
-    // Structure Filter
+    // ─── Structure Filter (operates on live DOM) ──────────────────────────────
     const roleFilterBtns = document.querySelectorAll('[data-role-filter]');
-    const structureGroups = document.querySelectorAll('.structure-group');
-    const structureItems = Array.from(document.querySelectorAll('.structure-item'));
     const structureCount = document.getElementById('structure-count');
+
+    function getStructureItems() {
+      return Array.from(document.querySelectorAll('.structure-item'));
+    }
+
+    function getStructureGroups() {
+      return Array.from(document.querySelectorAll('.structure-group'));
+    }
+
+    function applyStructureFilter(filter) {
+      roleFilterBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.roleFilter === filter); });
+
+      getStructureGroups().forEach(function (group) {
+        const show = filter === 'all' || group.dataset.group === filter;
+        group.classList.toggle('hidden', !show);
+      });
+
+      let visibleCount = 0;
+      getStructureItems().forEach(function (item) {
+        const match = filter === 'all' || item.dataset.group === filter;
+        item.classList.toggle('hidden', !match);
+        if (match) visibleCount++;
+      });
+
+      structureCount.textContent = 'Menampilkan ' + visibleCount + ' posisi pengurus';
+    }
+
+    let currentRoleFilter = 'all';
 
     roleFilterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        const filter = btn.dataset.roleFilter;
-        roleFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
-
-        structureGroups.forEach(function (group) {
-          const show = filter === 'all' || group.dataset.group === filter;
-          group.classList.toggle('hidden', !show);
-        });
-
-        let visibleCount = 0;
-        structureItems.forEach(function (item) {
-          const match = filter === 'all' || item.dataset.group === filter;
-          item.classList.toggle('hidden', !match);
-          if (match) visibleCount++;
-        });
-
-        structureCount.textContent = 'Menampilkan ' + visibleCount + ' posisi pengurus';
+        currentRoleFilter = btn.dataset.roleFilter;
+        applyStructureFilter(currentRoleFilter);
       });
     });
 
-    // Lightbox Modal with Prev/Next & Focus Trap
+    // ─── Lightbox Modal ───────────────────────────────────────────────────────
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxFallback = document.getElementById('lightbox-fallback');
@@ -2455,20 +2445,19 @@
       if (!btn) return;
       currentMemberIdx = index;
 
-      const img = btn.querySelector('img');
       const fallbackIcon = btn.dataset.fallback || 'bi-person-fill';
       lightboxImg.style.display = 'block';
       lightboxFallback.style.display = 'none';
-      lightboxImg.src = btn.dataset.photo;
-      lightboxImg.alt = img ? img.alt : btn.dataset.name;
+      lightboxImg.src = btn.dataset.photo || '';
+      lightboxImg.alt = btn.dataset.name || '';
       lightboxImg.onerror = function () {
         lightboxImg.style.display = 'none';
         lightboxFallback.style.display = 'grid';
         lightboxFallback.innerHTML = '<i class="bi ' + fallbackIcon + '"></i>';
       };
 
-      lightboxName.textContent = btn.dataset.name;
-      lightboxRole.textContent = btn.dataset.role;
+      lightboxName.textContent = btn.dataset.name || '';
+      lightboxRole.textContent = btn.dataset.role || '';
       lightboxQuote.textContent = btn.dataset.quote || '';
       lightboxQuote.style.display = btn.dataset.quote ? '' : 'none';
       lightboxMotto.textContent = btn.dataset.motto || '';
@@ -2481,7 +2470,7 @@
 
     function openMemberModal(btn, list) {
       lastTrigger = document.activeElement;
-      visibleTriggers = list || structureItems.filter(function (item) { return !item.classList.contains('hidden'); });
+      visibleTriggers = list || getStructureItems().filter(function (item) { return !item.classList.contains('hidden'); });
       const idx = visibleTriggers.indexOf(btn);
       renderMemberModal(idx >= 0 ? idx : 0);
       lightbox.classList.add('open');
@@ -2489,19 +2478,20 @@
       lightboxClose.focus();
     }
 
-    structureItems.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        openMemberModal(btn);
-      });
+    document.getElementById('structure-grid').addEventListener('click', function (e) {
+      const btn = e.target.closest('.structure-item');
+      if (!btn) return;
+      openMemberModal(btn);
     });
 
     expLeadBtn.addEventListener('click', function () {
       const targetId = expLeadBtn.dataset.openMember;
-      const targetBtn = structureItems.find(function (item) {
+      const all = getStructureItems();
+      const targetBtn = all.find(function (item) {
         return item.dataset.memberId === targetId;
       });
       if (targetBtn) {
-        openMemberModal(targetBtn, structureItems);
+        openMemberModal(targetBtn, all);
       }
     });
 
@@ -2556,7 +2546,7 @@
       }
     });
 
-    // FAQ Accordion
+    // ─── FAQ Accordion ────────────────────────────────────────────────────────
     document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
       trigger.addEventListener('click', function () {
         const item = trigger.closest('.faq-item');
@@ -2564,6 +2554,221 @@
         trigger.setAttribute('aria-expanded', isOpen);
       });
     });
+
+    // ─── Structure: Fetch & Render ────────────────────────────────────────────
+    const structureGrid = document.getElementById('structure-grid');
+
+    function buildStructureItem(pos) {
+      const btn = document.createElement('button');
+      btn.className = 'structure-item' + (pos.position_type === 'ketua' ? ' lead' : '');
+      btn.type = 'button';
+      btn.setAttribute('data-group', pos.group || '');
+      btn.setAttribute('data-member-id', pos.key || '');
+      btn.setAttribute('data-fallback', mapFallback(pos.fallback_icon));
+      btn.setAttribute('data-name', pos.names ? pos.names.join(' & ') : '');
+      btn.setAttribute('data-role', pos.card_title || '');
+      btn.setAttribute('data-quote', pos.quote || '');
+      btn.setAttribute('data-motto', pos.motto || '');
+      btn.setAttribute('aria-label', 'Lihat profil ' + (pos.names ? pos.names[0] : pos.card_title));
+
+      const photoUrl = safeMediaUrl(pos.image_key);
+      btn.setAttribute('data-photo', photoUrl);
+
+      // Avatar
+      const avatarSpan = document.createElement('span');
+      avatarSpan.className = 'avatar';
+      if (photoUrl) {
+        const img = document.createElement('img');
+        img.src = photoUrl;
+        img.alt = pos.image_alt || (pos.names ? pos.names.join(' & ') : pos.card_title) || '';
+        img.loading = 'lazy';
+        const fbIcon = mapFallback(pos.fallback_icon);
+        img.onerror = function () {
+          this.parentNode.innerHTML = '<i class="bi ' + fbIcon + '"></i>';
+        };
+        avatarSpan.appendChild(img);
+      } else {
+        const icon = document.createElement('i');
+        icon.className = 'bi ' + mapFallback(pos.fallback_icon);
+        avatarSpan.appendChild(icon);
+      }
+      btn.appendChild(avatarSpan);
+
+      // Info
+      const infoSpan = document.createElement('span');
+      infoSpan.className = 'structure-info';
+
+      const badge = document.createElement('span');
+      badge.className = 'role-badge';
+      badge.textContent = pos.badge || pos.group || '';
+      infoSpan.appendChild(badge);
+
+      const strong = document.createElement('strong');
+      strong.textContent = pos.card_title || '';
+      infoSpan.appendChild(strong);
+
+      const names = document.createElement('span');
+      names.className = 'member-names';
+      if (pos.names && pos.names.length > 1) {
+        pos.names.forEach(function (name, i) {
+          if (i > 0) names.appendChild(document.createElement('br'));
+          names.appendChild(document.createTextNode((i + 1) + '. ' + name));
+        });
+      } else {
+        names.textContent = pos.names ? pos.names.join(', ') : '';
+      }
+      infoSpan.appendChild(names);
+      btn.appendChild(infoSpan);
+
+      // Arrow
+      const actionSpan = document.createElement('span');
+      actionSpan.className = 'structure-action';
+      actionSpan.setAttribute('aria-hidden', 'true');
+      actionSpan.innerHTML = '<i class="bi bi-chevron-right"></i>';
+      btn.appendChild(actionSpan);
+
+      return btn;
+    }
+
+    function renderPositions(positions) {
+      structureGrid.innerHTML = '';
+
+      if (!positions || positions.length === 0) {
+        const state = document.createElement('div');
+        state.className = 'structure-state';
+        state.innerHTML = '<i class="bi bi-people" aria-hidden="true"></i><p>Belum ada data pengurus tersedia.</p>';
+        structureGrid.appendChild(state);
+        return;
+      }
+
+      // Group positions by their group field, preserving order
+      const groups = [];
+      const groupMap = {};
+      positions.forEach(function (pos) {
+        const g = pos.group || 'lainnya';
+        if (!groupMap[g]) {
+          groupMap[g] = [];
+          groups.push(g);
+        }
+        groupMap[g].push(pos);
+      });
+
+      // Group label map
+      const groupLabels = {
+        inti: 'Pengurus inti',
+        divisi: 'Divisi'
+      };
+
+      let totalItems = 0;
+      let intiCount = 0;
+      let divisiCount = 0;
+
+      groups.forEach(function (groupKey) {
+        const label = groupLabels[groupKey] || (groupKey.charAt(0).toUpperCase() + groupKey.slice(1));
+        const groupEl = document.createElement('p');
+        groupEl.className = 'structure-group';
+        groupEl.setAttribute('data-group', groupKey);
+        groupEl.textContent = label;
+        structureGrid.appendChild(groupEl);
+
+        groupMap[groupKey].forEach(function (pos) {
+          const item = buildStructureItem(pos);
+          structureGrid.appendChild(item);
+          totalItems++;
+          if (groupKey === 'inti') intiCount++;
+          if (groupKey === 'divisi') divisiCount++;
+        });
+      });
+
+      // Update filter bar counts
+      roleFilterBtns.forEach(function (btn) {
+        const filter = btn.dataset.roleFilter;
+        if (filter === 'all') btn.textContent = 'Semua (' + totalItems + ')';
+        else if (filter === 'inti') btn.textContent = 'Pengurus Inti (' + intiCount + ')';
+        else if (filter === 'divisi') btn.textContent = 'Ketua Divisi (' + divisiCount + ')';
+      });
+
+      // Update hero stat pill
+      const statPills = document.querySelectorAll('.stat-pill');
+      statPills.forEach(function (pill) {
+        const span = pill.querySelector('span');
+        const strong = pill.querySelector('strong');
+        if (span && strong) {
+          if (span.textContent.trim() === 'Pengurus & Kadiv') {
+            strong.textContent = totalItems + ' Posisi';
+          }
+        }
+      });
+
+      // Update structure count label
+      structureCount.textContent = 'Menampilkan ' + totalItems + ' posisi pengurus';
+
+      // Update divisionData leadLabel from actual API data
+      positions.forEach(function (pos) {
+        const divKey = pos.division_key;
+        if (divKey && divisionData[divKey] && pos.names && pos.names.length > 0) {
+          divisionData[divKey].leadLabel = 'Profil Kadiv: ' + pos.names[0];
+          divisionData[divKey].leadId = pos.key;
+        }
+      });
+
+      // Re-render the currently active division explorer panel
+      const activeCard = document.querySelector('.focus-card.active');
+      if (activeCard) {
+        selectDivision(activeCard.dataset.division);
+      }
+
+      // Re-apply filter
+      applyStructureFilter(currentRoleFilter);
+    }
+
+    function showStructureError() {
+      structureGrid.innerHTML = '';
+      const state = document.createElement('div');
+      state.className = 'structure-state';
+      state.id = 'structure-state';
+      const icon = document.createElement('i');
+      icon.className = 'bi bi-exclamation-triangle';
+      icon.setAttribute('aria-hidden', 'true');
+      const msg = document.createElement('p');
+      msg.textContent = 'Gagal memuat data pengurus. Periksa koneksi internet Anda.';
+      const retryBtn = document.createElement('button');
+      retryBtn.className = 'btn-retry';
+      retryBtn.type = 'button';
+      retryBtn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Coba lagi';
+      retryBtn.addEventListener('click', fetchPositions);
+      state.appendChild(icon);
+      state.appendChild(msg);
+      state.appendChild(retryBtn);
+      structureGrid.appendChild(state);
+    }
+
+    function fetchPositions() {
+      structureGrid.innerHTML = '';
+      const loadingState = document.createElement('div');
+      loadingState.className = 'structure-state loading';
+      loadingState.id = 'structure-state';
+      loadingState.innerHTML = '<i class="bi bi-arrow-clockwise" aria-hidden="true"></i><p>Memuat data pengurus...</p>';
+      structureGrid.appendChild(loadingState);
+
+      fetch(API_BASE + '/rest/v1/rpc/website_public_positions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({})
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          renderPositions(Array.isArray(data) ? data : []);
+        })
+        .catch(function () {
+          showStructureError();
+        });
+    }
+
+    fetchPositions();
   </script>
 </body>
 

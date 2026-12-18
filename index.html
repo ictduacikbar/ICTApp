@@ -1363,8 +1363,8 @@
     async function doForce() { const d = await rpc('change_password', { p_old: $('#fa').value, p_new: $('#fb').value }, 'Password diganti'); if (d) { S.user.mustChange = false; closeM() } }
 
     /* ---- Shell: header, menu samping, kalender, menu cepat ---- */
-    const M = { home: ['Beranda', 'house'], ntf: ['Notifikasi', 'bell'], hadir: ['Hadir & Kas', 'cash-coin'], grp: ['Kelompok', 'people'], lap: ['Laporan Kas', 'graph-up'], rh: ['Laporan Hadir', 'calendar-check'], usr: ['Anggota', 'person-lines-fill'], reg: ['Pendaftaran', 'person-plus'], kas: ['Kas Saya', 'wallet2'], evt: ['Event', 'calendar-event'], krs: ['Kursus', 'mortarboard'], nil: ['Nilai', 'award'], akun: ['Akun', 'person-circle'] };
-    const ROLEMENU = { pelatih: ['home', 'ntf', 'evt', 'krs', 'hadir', 'grp', 'lap', 'rh', 'usr', 'reg', 'akun'], pengurus: ['home', 'ntf', 'evt', 'krs', 'nil', 'hadir', 'grp', 'lap', 'rh', 'usr', 'reg', 'kas', 'akun'], peserta: ['home', 'ntf', 'evt', 'krs', 'nil', 'kas', 'akun'] };
+    const M = { home: ['Beranda', 'house'], ntf: ['Notifikasi', 'bell'], hadir: ['Hadir & Kas', 'cash-coin'], grp: ['Kelompok', 'people'], lap: ['Laporan Kas', 'graph-up'], rh: ['Laporan Hadir', 'calendar-check'], usr: ['Anggota', 'person-lines-fill'], reg: ['Pendaftaran', 'person-plus'], kas: ['Kas Saya', 'wallet2'], evt: ['Event', 'calendar-event'], krs: ['Kursus', 'mortarboard'], nil: ['Nilai', 'award'], web: ['Konten Website', 'globe'], akun: ['Akun', 'person-circle'] };
+    const ROLEMENU = { pelatih: ['home', 'ntf', 'evt', 'krs', 'hadir', 'grp', 'lap', 'rh', 'usr', 'reg', 'web', 'akun'], pengurus: ['home', 'ntf', 'evt', 'krs', 'nil', 'hadir', 'grp', 'lap', 'rh', 'usr', 'reg', 'kas', 'web', 'akun'], peserta: ['home', 'ntf', 'evt', 'krs', 'nil', 'kas', 'akun'] };
     const bdg = k => (k === 'reg' ? S.notif : k === 'evt' ? S.notifEvt : k === 'ntf' ? S.unread : 0) || 0;
     function shell() {
       const u = S.user, st = u.role !== 'peserta';
@@ -1393,7 +1393,7 @@
       document.querySelectorAll('button[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === k));
       $('#top').innerHTML = h ? `<div class="prof"><div class="av">${esc((u.nama.trim()[0] || '?').toUpperCase())}</div><div class="flex-fill"><div class="fw-bold">${esc(u.nama)}</div><div class="small">${esc(u.divisi || u.role)}</div></div><button class="ib" onclick="go('akun')"><i class="bi bi-pencil-square"></i></button></div><div class="band"></div>` : '';
       $('#main').classList.toggle('flat', !h); window.scrollTo(0, 0);
-      ({ ntf: vNtf, home: vHome, hadir: vHadir, grp: vGrp, kas: vKas, lap: vLap, rh: vRh, usr: vUsr, reg: vReg, evt: vEvt, krs: vKrs, nil: vNil, akun: vAkun })[k]($('#main'))
+      ({ ntf: vNtf, home: vHome, hadir: vHadir, grp: vGrp, kas: vKas, lap: vLap, rh: vRh, usr: vUsr, reg: vReg, evt: vEvt, krs: vKrs, nil: vNil, web: vWeb, akun: vAkun })[k]($('#main'))
     }
     let cy = null, cmn = 0;
     const BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -1432,7 +1432,8 @@
         usr: '<circle cx="20" cy="21" r="10" fill="#1769aa"/><path d="M5 54c1-12 7-18 15-18s14 6 15 18z" fill="#1769aa"/><path d="M40 19h16M40 31h16M40 43h16" stroke="#f58212" stroke-width="5" stroke-linecap="round"/>',
         reg: '<circle cx="25" cy="20" r="11" fill="none" stroke="#1769aa" stroke-width="5"/><path d="M7 55c1-13 8-20 18-20s17 7 18 20" fill="#1769aa"/><path d="M50 25v22M39 36h22" stroke="#f58212" stroke-width="6" stroke-linecap="round"/>',
         kas: '<rect x="7" y="15" width="42" height="32" rx="5" fill="#1769aa"/><path d="M7 24h42" stroke="#fff" stroke-width="4"/><ellipse cx="47" cy="44" rx="11" ry="5" fill="#f58212"/><path d="M36 44v9c0 3 22 3 22 0v-9" fill="#f58212"/>',
-        nil: '<path d="m32 7 7 15 17 2-12 12 3 18-15-8-15 8 3-18L8 24l17-2z" fill="#1769aa"/><path d="m45 39 5 5 8-10" fill="none" stroke="#f58212" stroke-width="4"/>'
+        nil: '<path d="m32 7 7 15 17 2-12 12 3 18-15-8-15 8 3-18-12-12 17-2z" fill="#1769aa"/><path d="m45 39 5 5 8-10" fill="none" stroke="#f58212" stroke-width="4"/>',
+        web: '<circle cx="32" cy="32" r="24" fill="none" stroke="#1769aa" stroke-width="6"/><path d="M8 32h48M32 8c9 7 9 41 0 48-9-7-9-41 0-48z" fill="none" stroke="#1769aa" stroke-width="4"/><circle cx="32" cy="20" r="7" fill="#f58212"/>'
       };
       return '<svg viewBox="0 0 64 64" aria-hidden="true">' + (icons[k] || icons.usr) + '</svg>';
     };
@@ -1672,6 +1673,7 @@
       if ($('#ov') || $('#drw.on') || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && $('#main') && $('#main').contains(a))) { LDIRTY = true; return }
       const V = {
         home: () => vHome($('#main'), true), ntf: () => vNtf(), evt: () => EVV === 'list' && vEvt($('#main')), reg: () => vReg($('#main')), hadir: () => loadH(mode), kas: () => vKas($('#main')), lap: () => loadLap(), rh: () => loadRh(), usr: () => vUsr($('#main')), nil: () => vNil(),
+        web: () => WV === 'pos' ? wLoadPos() : WV === 'gal' ? wLoadGal() : WV === 'cat' ? wLoadCat() : 0,
         krs: () => KV === 'list' ? vKrs() : KV === 'course' && KD ? krsOpen(KD.course.id) : KV === 'meeting' && MD ? mtOpen(MD.meeting.id) : 0
       };
       LDIRTY = false; const f = V[tab]; if (!f) return;
@@ -1811,6 +1813,359 @@
       const d = await rpc('my_grades'); if (!d || tab !== 'nil') return; $('#ttl').textContent = 'Nilai'; const g = {}; d.rows.forEach(r => (g[r.course] = g[r.course] || []).push(r));
       $('#main').innerHTML = `<div class="row g-2 mb-2"><div class="col-6"><div class="card card-body"><div class="text-secondary small">Rata-rata nilai</div><b class="fs-4">${d.rataRata ?? '-'}</b></div></div><div class="col-6"><div class="card card-body"><div class="text-secondary small">Tugas dinilai</div><b class="fs-4">${d.dinilai} / ${d.total}</b></div></div></div>`
         + (Object.keys(g).map(k => `<div class="fw-semibold mt-3 mb-1 px-1">${esc(k)}</div>` + g[k].map(r => `<div class="card card-body mb-2"><div class="d-flex justify-content-between gap-2"><span>Pertemuan ${r.pertemuan} · ${esc(r.tugas)}</span>${r.nilai != null ? `<span class="badge bg-success">${r.nilai}</span>` : r.terkumpul ? '<span class="badge bg-warning text-dark ms-auto">Menunggu nilai</span>' : '<span class="badge bg-secondary">Belum dikumpulkan</span>'}</div>${r.feedback ? `<div class="small text-secondary">${esc(r.feedback)}</div>` : ''}</div>`).join('')).join('') || '<p class="text-secondary">Belum ada tugas.</p>')
+    }
+
+    /* ---- Konten Website ---- */
+    let WV = 'pos', WP = [], WG = [], WC = [], wMore = { pos: false, gal: false, cat: false };
+    const FALLBACK_ICONS = ['user', 'users', 'image', 'camera'];
+    const POS_TYPES = ['ketua', 'wakil', 'bendahara', 'sekretaris', 'ketua_divisi'];
+    const POS_GROUPS = ['inti', 'divisi'];
+
+    function vWeb(m) {
+      m.innerHTML = `<div class="seg mb-3"><button class="${WV === 'pos' ? 'on' : ''}" onclick="wTab('pos')">Struktur Organisasi</button><button class="${WV === 'gal' ? 'on' : ''}" onclick="wTab('gal')">Galeri</button></div><div id="wc"></div>`;
+      wTab(WV, true);
+    }
+    function wTab(t, force) {
+      WV = t;
+      document.querySelectorAll('#main .seg button').forEach((b, i) => b.classList.toggle('on', i === (t === 'pos' ? 0 : 1)));
+      if (t === 'pos') wInitPos(force);
+      else wInitGal(force);
+    }
+
+    /* -- Struktur Organisasi -- */
+    function wInitPos(force) {
+      $('#wc').innerHTML = `<button class="btn btn-success w-100 mb-2" onclick="wPosForm()"><i class="bi bi-plus-lg"></i> Tambah posisi</button><div id="wpl"></div>`;
+      wLoadPos(force);
+    }
+    async function wLoadPos(append) {
+      const offset = append === 'more' ? WP.length : 0;
+      const d = await rpc('website_admin_list', { p_resource: 'positions', p_limit: 50, p_offset: offset });
+      if (!d || tab !== 'web') return;
+      if (offset === 0) WP = d; else WP.push(...d);
+      wMore.pos = d.length >= 50;
+      wDrawPos();
+    }
+    function wDrawPos() {
+      const el = $('#wpl'); if (!el) return;
+      if (!WP.length) { el.innerHTML = '<p class="text-secondary">Belum ada posisi.</p>'; return; }
+      const rows = WP.map((x, i) => {
+        const names = Array.isArray(x.names) ? x.names.join(', ') : (x.names || '-');
+        const pub = x.is_published ? '<span class="badge bg-success">Published</span>' : '<span class="badge bg-secondary">Draft</span>';
+        const div = document.createElement('div');
+        div.className = 'card card-body mb-2';
+        div.innerHTML = `<div class="d-flex justify-content-between gap-2"><div class="flex-fill"><b class="wp-name"></b> ${pub}</div><span class="badge bg-light text-dark border wp-type"></span></div><div class="text-secondary small wp-names"></div><div class="d-flex gap-2 mt-2"><button class="btn btn-sm btn-outline-secondary" data-idx="${i}" data-act="edit-pos">Ubah</button><button class="btn btn-sm btn-outline-danger" data-idx="${i}" data-act="del-pos">Hapus</button></div>`;
+        div.querySelector('.wp-name').textContent = x.card_title || x.key || '-';
+        div.querySelector('.wp-type').textContent = x.position_type || '';
+        div.querySelector('.wp-names').textContent = names;
+        return div;
+      });
+      rows.forEach((r, i) => {
+        r.querySelectorAll('button[data-act]').forEach(b => {
+          if (b.dataset.act === 'edit-pos') b.onclick = () => wPosForm(i);
+          else b.onclick = () => wPosDel(i);
+        });
+      });
+      el.innerHTML = '';
+      rows.forEach(r => el.appendChild(r));
+      if (wMore.pos) {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-outline-secondary w-100 mb-2';
+        btn.textContent = 'Muat lebih banyak';
+        btn.onclick = () => wLoadPos('more');
+        el.appendChild(btn);
+      }
+    }
+    function wPosForm(i) {
+      const x = i != null ? WP[i] : null;
+      const namesVal = x && Array.isArray(x.names) ? x.names.join('\n') : (x?.names || '');
+      const fiOpts = FALLBACK_ICONS.map(ic => `<option value="${ic}" ${x?.fallback_icon === ic ? 'selected' : ''}>${ic}</option>`).join('');
+      const ptOpts = POS_TYPES.map(t => `<option value="${t}" ${x?.position_type === t ? 'selected' : ''}>${t}</option>`).join('');
+      const pgOpts = POS_GROUPS.map(g => `<option value="${g}" ${x?.group === g ? 'selected' : ''}>${g}</option>`).join('');
+      modal(`<h5>${x ? 'Ubah posisi' : 'Tambah posisi'}</h5>
+${lbl('Key (unik, mis. ketua-umum)')}<input id="wp_key" class="form-control" value="${esc(x?.key || '')}">
+${lbl('Group')}<select id="wp_group" class="form-select">${pgOpts}</select>
+${lbl('Tipe posisi')}<select id="wp_pt" class="form-select">${ptOpts}</select>
+${lbl('Nama-nama (satu per baris)')}${tarea('wp_names', namesVal, 3, 500)}
+${lbl('Judul kartu')}<input id="wp_ct" class="form-control" value="${esc(x?.card_title || '')}">
+${lbl('Judul detail')}<input id="wp_dt" class="form-control" value="${esc(x?.detail_title || '')}">
+${lbl('Badge (opsional)')}<input id="wp_badge" class="form-control" value="${esc(x?.badge || '')}">
+${lbl('Quote (opsional)')}<input id="wp_quote" class="form-control" value="${esc(x?.quote || '')}">
+${lbl('Motto (opsional)')}<input id="wp_motto" class="form-control" value="${esc(x?.motto || '')}">
+${lbl('Image key (readonly)')}
+<div class="d-flex gap-2 align-items-center mb-2"><input id="wp_imk" class="form-control" readonly value="${esc(x?.image_key || '')}"><button class="btn btn-outline-secondary btn-sm text-nowrap" onclick="wUploadPos(${i != null ? i : 'null'})"><i class="bi bi-upload"></i> Upload</button></div>
+<input id="wp_imgfile" type="file" accept="image/*" class="d-none">
+${lbl('Alt teks gambar')}<input id="wp_imgalt" class="form-control" value="${esc(x?.image_alt || '')}">
+${lbl('Fallback icon')}<select id="wp_fi" class="form-select"><option value="">— (tidak ada) —</option>${fiOpts}</select>
+${lbl('Division key (opsional, unik)')}<input id="wp_dk" class="form-control" value="${esc(x?.division_key || '')}">
+<div class="form-check mt-2 mb-1"><input class="form-check-input" type="checkbox" id="wp_pub" ${x?.is_published ? 'checked' : ''}><label class="form-check-label" for="wp_pub">Published</label></div>
+<div class="d-flex gap-2 mt-3"><button class="btn btn-success flex-fill" onclick="wPosSave(${i != null ? i : 'null'})">Simpan</button><button class="btn btn-outline-secondary flex-fill" onclick="closeM()">Batal</button></div>`)
+    }
+    async function wUploadPos(i) {
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+      inp.onchange = async () => {
+        const file = inp.files[0]; if (!file) return;
+        await wDoUpload(file, 'pengurus', 'wp_imk');
+      };
+      inp.click();
+    }
+    async function wDoUpload(file, prefix, targetId) {
+      busy(1, 'Mengunggah foto…');
+      try {
+        const { data: { session } } = await sb.auth.getSession();
+        if (!session) { toast('Sesi berakhir. Silakan login ulang.', 1); return null; }
+        const fd = new FormData(); fd.append('file', file);
+        const res = await fetch(`${API_URL}/api/website/upload?prefix=${encodeURIComponent(prefix)}`, {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + session.access_token, 'x-device': dev },
+          body: fd
+        });
+        if (!res.ok) { const t = await res.text(); toast('Upload gagal: ' + (t || res.status), 1); return null; }
+        const j = await res.json();
+        const key = j.key || j.object_key || j.objectKey || '';
+        if (!key) { toast('Upload gagal: respons tidak valid', 1); return null; }
+        const el = $('#' + targetId); if (el) el.value = key;
+        toast('Foto diunggah');
+        return key;
+      } catch (e) {
+        toast('Upload gagal: kendala koneksi', 1); return null;
+      } finally { busy(0); }
+    }
+    async function wPosSave(i) {
+      const x = i != null ? WP[i] : null;
+      const namesRaw = ($('#wp_names').value || '').split('\n').map(s => s.trim()).filter(Boolean);
+      if (!namesRaw.length) return toast('Isi minimal satu nama.', 1);
+      const dk = $('#wp_dk').value.trim() || null;
+      const imgk = $('#wp_imk').value.trim() || null;
+      const pdata = {
+        key: $('#wp_key').value.trim(),
+        group: $('#wp_group').value,
+        position_type: $('#wp_pt').value,
+        names: namesRaw,
+        card_title: $('#wp_ct').value.trim(),
+        detail_title: $('#wp_dt').value.trim(),
+        badge: $('#wp_badge').value.trim() || null,
+        quote: $('#wp_quote').value.trim() || null,
+        motto: $('#wp_motto').value.trim() || null,
+        image_key: imgk,
+        image_alt: $('#wp_imgalt').value.trim() || null,
+        fallback_icon: $('#wp_fi').value || null,
+        division_key: dk,
+        is_published: $('#wp_pub').checked
+      };
+      const d = await rpc('website_admin_save', {
+        p_resource: 'positions',
+        p_id: x ? x.id : null,
+        p_data: pdata,
+        p_expected_updated_at: x ? x.updated_at : null
+      }, x ? 'Posisi diperbarui' : 'Posisi ditambahkan');
+      if (d) { closeM(); wLoadPos(); }
+    }
+    async function wPosDel(i) {
+      const x = WP[i]; if (!x) return;
+      const name = x.card_title || x.key || 'posisi ini';
+      if (!confirm('Hapus "' + name + '"?')) return;
+      await rpc('website_admin_delete', {
+        p_resource: 'positions',
+        p_id: x.id,
+        p_expected_updated_at: x.updated_at
+      }, 'Posisi dihapus');
+      wLoadPos();
+    }
+
+    /* -- Galeri -- */
+    function wInitGal(force) {
+      $('#wc').innerHTML = `<div class="seg mb-2"><button class="on" data-wst="gal" onclick="wSubTab('gal')">Item Galeri</button><button data-wst="cat" onclick="wSubTab('cat')">Kategori</button></div><div id="wgl"></div>`;
+      wSubTab('gal', true);
+    }
+    function wSubTab(t, force) {
+      document.querySelectorAll('#wc .seg button').forEach(b => b.classList.toggle('on', b.dataset.wst === t));
+      if (t === 'gal') wInitGalItems(force);
+      else wInitCat(force);
+    }
+
+    /* -- Item Galeri -- */
+    function wInitGalItems() {
+      const el = $('#wgl'); if (!el) return;
+      el.innerHTML = `<button class="btn btn-success w-100 mb-2" onclick="wGalForm()"><i class="bi bi-plus-lg"></i> Tambah item galeri</button><div id="wgi"></div>`;
+      wLoadGal();
+    }
+    async function wLoadGal(append) {
+      const offset = append === 'more' ? WG.length : 0;
+      const d = await rpc('website_admin_list', { p_resource: 'gallery', p_limit: 50, p_offset: offset });
+      if (!d || tab !== 'web') return;
+      if (offset === 0) WG = d; else WG.push(...d);
+      wMore.gal = d.length >= 50;
+      await wEnsureCats();
+      wDrawGal();
+    }
+    async function wEnsureCats() {
+      if (WC.length) return;
+      const d = await rpc('website_admin_list', { p_resource: 'categories', p_limit: 100, p_offset: 0 });
+      if (d) WC = d;
+    }
+    function wCatName(id) { const c = WC.find(x => x.id === id); return c ? c.name : String(id || '-'); }
+    function wDrawGal() {
+      const el = $('#wgi'); if (!el) return;
+      if (!WG.length) { el.innerHTML = '<p class="text-secondary">Belum ada item galeri.</p>'; return; }
+      el.innerHTML = '';
+      WG.forEach((x, i) => {
+        const pub = x.is_published ? '<span class="badge bg-success">Published</span>' : '<span class="badge bg-secondary">Draft</span>';
+        const div = document.createElement('div');
+        div.className = 'card card-body mb-2';
+        div.innerHTML = `<div class="d-flex justify-content-between gap-2"><b class="wg-title flex-fill"></b>${pub}</div><div class="text-secondary small wg-meta"></div><div class="d-flex gap-2 mt-2"><button class="btn btn-sm btn-outline-secondary">Ubah</button><button class="btn btn-sm btn-outline-danger">Hapus</button></div>`;
+        div.querySelector('.wg-title').textContent = x.card_title || '-';
+        div.querySelector('.wg-meta').textContent = (x.gallery_date || '') + ' · ' + wCatName(x.category_id);
+        const btns2 = div.querySelectorAll('button');
+        btns2[0].onclick = () => wGalForm(i);
+        btns2[1].onclick = () => wGalDel(i);
+        el.appendChild(div);
+      });
+      if (wMore.gal) {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-outline-secondary w-100 mb-2';
+        btn.textContent = 'Muat lebih banyak';
+        btn.onclick = () => wLoadGal('more');
+        el.appendChild(btn);
+      }
+    }
+    async function wGalForm(i) {
+      await wEnsureCats();
+      const x = i != null ? WG[i] : null;
+      const catOpts = WC.map(c => `<option value="${c.id}" ${x && x.category_id === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+      const fiOpts = FALLBACK_ICONS.map(ic => `<option value="${ic}" ${x?.fallback_icon === ic ? 'selected' : ''}>${ic}</option>`).join('');
+      modal(`<h5>${x ? 'Ubah item galeri' : 'Tambah item galeri'}</h5>
+${lbl('Tanggal kegiatan')}<input id="wg_date" type="date" class="form-control" value="${esc(x?.gallery_date || S.today)}">
+${lbl('Kategori')}<select id="wg_cat" class="form-select"><option value="">— pilih kategori —</option>${catOpts}</select>
+${lbl('Teks periode (opsional)')}<input id="wg_per" class="form-control" value="${esc(x?.period_text || '')}">
+${lbl('Judul kartu')}<input id="wg_ct" class="form-control" value="${esc(x?.card_title || '')}">
+${lbl('Deskripsi kartu (opsional)')}${tarea('wg_cd', x?.card_description, 2, 500)}
+${lbl('Judul detail')}<input id="wg_dt" class="form-control" value="${esc(x?.detail_title || '')}">
+${lbl('Deskripsi detail (opsional)')}${tarea('wg_dd', x?.detail_description, 3, 2000)}
+${lbl('Image key')}
+<div class="d-flex gap-2 align-items-center mb-2"><input id="wg_imk" class="form-control" readonly value="${esc(x?.image_key || '')}"><button class="btn btn-outline-secondary btn-sm text-nowrap" onclick="wGalUpload('wg_imk')"><i class="bi bi-upload"></i> Upload</button></div>
+${lbl('Thumbnail key (opsional)')}
+<div class="d-flex gap-2 align-items-center mb-2"><input id="wg_tmk" class="form-control" readonly value="${esc(x?.thumbnail_key || '')}"><button class="btn btn-outline-secondary btn-sm text-nowrap" onclick="wGalUpload('wg_tmk')"><i class="bi bi-upload"></i> Upload</button></div>
+${lbl('Alt teks gambar')}<input id="wg_imgalt" class="form-control" value="${esc(x?.image_alt || '')}">
+${lbl('Fallback icon')}<select id="wg_fi" class="form-select"><option value="">— (tidak ada) —</option>${fiOpts}</select>
+<div class="form-check mt-2 mb-1"><input class="form-check-input" type="checkbox" id="wg_pub" ${x?.is_published ? 'checked' : ''}><label class="form-check-label" for="wg_pub">Published</label></div>
+<div class="d-flex gap-2 mt-3"><button class="btn btn-success flex-fill" onclick="wGalSave(${i != null ? i : 'null'})">Simpan</button><button class="btn btn-outline-secondary flex-fill" onclick="closeM()">Batal</button></div>`)
+    }
+    function wGalUpload(targetId) {
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+      inp.onchange = async () => { const file = inp.files[0]; if (!file) return; await wDoUpload(file, 'galeri', targetId); };
+      inp.click();
+    }
+    async function wGalSave(i) {
+      const x = i != null ? WG[i] : null;
+      const catVal = $('#wg_cat').value; if (!catVal) return toast('Pilih kategori.', 1);
+      const pdata = {
+        gallery_date: $('#wg_date').value || null,
+        category_id: +catVal,
+        period_text: $('#wg_per').value.trim() || null,
+        card_title: $('#wg_ct').value.trim(),
+        card_description: $('#wg_cd').value.trim() || null,
+        detail_title: $('#wg_dt').value.trim(),
+        detail_description: $('#wg_dd').value.trim() || null,
+        image_key: $('#wg_imk').value.trim() || null,
+        thumbnail_key: $('#wg_tmk').value.trim() || null,
+        image_alt: $('#wg_imgalt').value.trim() || null,
+        fallback_icon: $('#wg_fi').value || null,
+        is_published: $('#wg_pub').checked
+      };
+      const d = await rpc('website_admin_save', {
+        p_resource: 'gallery',
+        p_id: x ? x.id : null,
+        p_data: pdata,
+        p_expected_updated_at: x ? x.updated_at : null
+      }, x ? 'Item diperbarui' : 'Item ditambahkan');
+      if (d) { closeM(); WG = []; wLoadGal(); }
+    }
+    async function wGalDel(i) {
+      const x = WG[i]; if (!x) return;
+      const name = x.card_title || String(x.id);
+      if (!confirm('Hapus "' + name + '"?')) return;
+      await rpc('website_admin_delete', {
+        p_resource: 'gallery',
+        p_id: x.id,
+        p_expected_updated_at: x.updated_at
+      }, 'Item dihapus');
+      wLoadGal();
+    }
+
+    /* -- Kategori Galeri -- */
+    function wInitCat() {
+      const el = $('#wgl'); if (!el) return;
+      el.innerHTML = `<button class="btn btn-success w-100 mb-2" onclick="wCatForm()"><i class="bi bi-plus-lg"></i> Tambah kategori</button><div id="wcl"></div>`;
+      wLoadCat();
+    }
+    async function wLoadCat(append) {
+      const offset = append === 'more' ? WC.length : 0;
+      const d = await rpc('website_admin_list', { p_resource: 'categories', p_limit: 50, p_offset: offset });
+      if (!d || tab !== 'web') return;
+      if (offset === 0) WC = d; else WC.push(...d);
+      wMore.cat = d.length >= 50;
+      wDrawCat();
+    }
+    function wDrawCat() {
+      const el = $('#wcl'); if (!el) return;
+      if (!WC.length) { el.innerHTML = '<p class="text-secondary">Belum ada kategori.</p>'; return; }
+      el.innerHTML = '';
+      WC.forEach((x, i) => {
+        const div = document.createElement('div');
+        div.className = 'card card-body mb-2 d-flex flex-row justify-content-between align-items-center';
+        const info = document.createElement('div');
+        const name = document.createElement('b'); name.textContent = x.name;
+        const key = document.createElement('div'); key.className = 'text-secondary small'; key.textContent = x.key;
+        info.appendChild(name); info.appendChild(key);
+        const acts = document.createElement('div'); acts.className = 'd-flex gap-2';
+        const bedit = document.createElement('button'); bedit.className = 'btn btn-sm btn-outline-secondary'; bedit.textContent = 'Ubah'; bedit.dataset.idx = i; bedit.dataset.act = 'edit-cat';
+        const bdel = document.createElement('button'); bdel.className = 'btn btn-sm btn-outline-danger'; bdel.textContent = 'Hapus'; bdel.dataset.idx = i; bdel.dataset.act = 'del-cat';
+        acts.appendChild(bedit); acts.appendChild(bdel);
+        div.appendChild(info); div.appendChild(acts);
+        div.addEventListener('click', e => {
+          const b = e.target.closest('[data-act]'); if (!b) return;
+          const j = +b.dataset.idx;
+          if (b.dataset.act === 'edit-cat') wCatForm(j);
+          else if (b.dataset.act === 'del-cat') wCatDel(j);
+        });
+        el.appendChild(div);
+      });
+      if (wMore.cat) {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-outline-secondary w-100 mb-2';
+        btn.textContent = 'Muat lebih banyak';
+        btn.onclick = () => wLoadCat('more');
+        el.appendChild(btn);
+      }
+    }
+    function wCatForm(i) {
+      const x = i != null ? WC[i] : null;
+      modal(`<h5>${x ? 'Ubah kategori' : 'Tambah kategori'}</h5>
+${lbl('Key (unik, mis. kegiatan)')}<input id="wc_key" class="form-control" value="${esc(x?.key || '')}">
+${lbl('Nama tampilan')}<input id="wc_name" class="form-control" value="${esc(x?.name || '')}">
+<div class="d-flex gap-2 mt-3"><button class="btn btn-success flex-fill" onclick="wCatSave(${i != null ? i : 'null'})">Simpan</button><button class="btn btn-outline-secondary flex-fill" onclick="closeM()">Batal</button></div>`)
+    }
+    async function wCatSave(i) {
+      const x = i != null ? WC[i] : null;
+      const pdata = { key: $('#wc_key').value.trim(), name: $('#wc_name').value.trim() };
+      if (!pdata.key || !pdata.name) return toast('Key dan nama wajib diisi.', 1);
+      const d = await rpc('website_admin_save', {
+        p_resource: 'categories',
+        p_id: x ? x.id : null,
+        p_data: pdata,
+        p_expected_updated_at: x ? x.updated_at : null
+      }, x ? 'Kategori diperbarui' : 'Kategori ditambahkan');
+      if (d) { closeM(); WC = []; wLoadCat(); }
+    }
+    async function wCatDel(i) {
+      const x = WC[i]; if (!x) return;
+      if (!confirm('Hapus kategori "' + x.name + '"? Gagal jika masih dipakai item galeri.')) return;
+      await rpc('website_admin_delete', {
+        p_resource: 'categories',
+        p_id: x.id,
+        p_expected_updated_at: x.updated_at
+      }, 'Kategori dihapus');
+      wLoadCat();
     }
 
     /* ---- Akun ---- */

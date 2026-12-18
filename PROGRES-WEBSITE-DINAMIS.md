@@ -31,7 +31,7 @@ Fitur yang direncanakan adalah pengelolaan struktur organisasi dan galeri websit
 
 ## Fase 1 — Database dan RPC
 
-**Status: berlangsung; migration tabel terpasang di produksi, RPC belum diterapkan.** Hasil produksi di bawah bersumber dari laporan verifikasi pengguna; tidak ada staging yang dikonfirmasi.
+**Status: selesai pada 18 Desember 2026.** Migration tabel 001, trigger versi 003, dan RPC 002 telah diterapkan di produksi dan diverifikasi langsung melalui MCP Supabase.
 
 ### Selesai
 
@@ -39,14 +39,27 @@ Fitur yang direncanakan adalah pengelolaan struktur organisasi dan galeri websit
 - [x] Migration tabel 001 dijalankan di produksi; verifikasi read-only melaporkan tiga tabel, empat kategori awal, constraint, index, RLS, dan grant yang sesuai dalam cakupan pemeriksaan.
 - [x] Draft RPC publik/admin dan rollback 002 disiapkan; inventaris prasyarat read-only diperiksa. Tidak ditemukan konflik fungsi `website_*` pada cakupan query.
 - [x] Draft RPC diberi guard awal terhadap asumsi owner tabel dan status RLS. Ini belum membuktikan keamanan atau kompatibilitas runtime.
+- [x] Backup produksi dibuat dan pemulihannya dites pengguna via DBeaver.
+- [x] Revisi draft RPC: proyeksi kolom admin dibuat eksplisit sehingga kolom baru tidak otomatis terekspos.
+- [x] Trigger versi 003 diterapkan di produksi (migration `website_dinamis_003_version_trigger`); trigger aktif pada ketiga tabel.
+- [x] RPC 002 diterapkan di produksi (migration `website_dinamis_002_rpc`); enam fungsi `website_*` beserta dua helper `private.website_*` ditemukan dengan owner `postgres`.
+- [x] Verifikasi grant: RPC publik dapat dieksekusi `anon` dan `authenticated`; RPC admin hanya `authenticated` (dan role istimewa); helper `private` tidak dieksekusi role API.
+- [x] Smoke test baca RPC publik dijalankan langsung: ketiga fungsi mengembalikan `[]` sesuai kontrak karena belum ada data published.
+
+### Catatan setelah deployment
+
+- Pengujian yang sudah berjalan hanya pemasangan skema dan smoke test baca langsung sebagai `postgres`. Matriks ACL/JWT/perangkat, concurrency dua koneksi, dan jalur HTTP Data API belum pernah diuji; rencana uji menyimpan ekspektasi detailnya dan tetap harus dijalankan sebelum fitur dianggap tuntas pada tahap integrasi.
+- Rollback tersedia di `sql/website_dinamis_002_rollback.sql` dan `sql/website_dinamis_003_version_trigger_rollback.sql`; urutan rollback adalah 002 dulu, lalu 003, sambil menghentikan jalur tulis.
+- Data awal (posisi pengurus dan item galeri) belum diisi; pengisian menunggu verifikasi aset dan keputusan pengguna.
 
 ### Langkah selanjutnya
 
-1. [ ] Review revisi draft RPC: pagination ditambahkan, update dan delete memerlukan expected_updated_at, tetapi save tetap full replacement dengan semua field wajib. Pastikan kontrak tersebut disetujui, validasi input memadai, dan penanganan konflik berlaku sesuai kebutuhan. Revisi delete belum diuji.
-2. [ ] Review owner dan privilege efektif fungsi, helper `private.me_`, jalur JWT, `search_path`, grant dan exposure Data API. Siapkan rollback khusus RPC dan verifikasi hasilnya.
-3. [ ] Uji kompilasi serta seluruh operasi RPC di lingkungan PostgreSQL/Supabase terisolasi yang menyerupai produksi; uji anon, peserta, pengurus, pelatih, akun nonaktif, token dan perangkat salah, draft/published, constraint, batas data dan akses langsung.
-4. [ ] Pastikan backup produksi yang dapat dipulihkan tersedia dan rencanakan deployment serta rollback. Tanpa staging terkonfirmasi, jangan anggap draft siap diterapkan di produksi.
-5. [ ] Setelah review dan persetujuan, terapkan RPC, verifikasi grant dan fungsi di produksi, lalu isi data awal setelah aset diverifikasi.
+1. [x] Review revisi draft RPC: pagination, optimistic locking, proyeksi eksplisit — selesai.
+2. [x] Review owner, privilege, helper, grant — diverifikasi langsung di produksi.
+3. [x] Terapkan trigger versi 003 dan RPC 002 — selesai 18 Desember 2026.
+4. [ ] Uji jalur HTTP dengan JWT nyata (anon, peserta, pengurus, pelatih, akun nonaktif, token/perangkat salah) dan concurrency; belum dilakukan.
+5. [ ] Isi data awal posisi dan item galeri setelah aset diverifikasi.
+6. [ ] Lanjut ke fase 2: perubahan Worker dan panel pengelolaan ICTApp.
 
 Migration RPC `sql/website_dinamis_002_rpc.sql` dan rollback-nya **belum dijalankan maupun diuji**. Rollback tabel 001 menghapus metadata; jangan menjalankannya tanpa backup dan review.
 
@@ -120,6 +133,45 @@ Migration RPC `sql/website_dinamis_002_rpc.sql` dan rollback-nya **belum dijalan
 - Pagination publik membutuhkan kontrak klien untuk seluruh halaman; offset tidak menjamin snapshot konsisten. Tentukan juga semantik pencabutan akses selama transaksi dan perilaku klien terhadap konflik `40001`.
 - Security Advisor melaporkan fungsi dengan search_path mutable dan fungsi SECURITY DEFINER yang dapat dipanggil role API. Temuan ini tidak otomatis berarti celah; audit fungsi dan akses yang dimaksud secara terpisah. Lihat https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable dan https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable.
 - **Fase 1 belum selesai:** siapkan Supabase uji terisolasi dan fixture sintetis; uji matriks ACL/JWT/device, operasi dan concurrency, rollback dan restore, lalu minta persetujuan deployment setelah backup terverifikasi. Tidak ada perubahan database produksi pada review ini.
+
+- [x] Isi data awal: 7 posisi pengurus (nama, jabatan, quote, motto, image key `pengurus/*.jpg`) dan 6 item galeri beserta period text, dari checkout repo website; tanggal galeri berupa estimasi karena HTML hanya menyimpan teks periode, dapat dikoreksi lewat panel admin.
+- [x] Migration 004 memperbarui constraint `image_key`/`thumbnail_key` agar menerima prefix R2 aktual `pengurus/` dan `galeri/`.
+- [x] Pengguna mengonfirmasi seluruh RPC sudah diuji melalui jalur HTTP dengan hasil sesuai harapan, dan seluruh foto pengurus/galeri sudah diunggah ke R2 dengan object key sesuai path website.
+
+## Fase 2 — Worker, panel admin, dan website dinamis
+
+**Status: draft kode selesai di repo; belum di-deploy.** Tiga komponen dikerjakan paralel dan sudah direview silang sebagian.
+
+### Worker (`worker-patched.js`)
+
+- Source Worker produksi `broad-haze-5cda` diambil langsung via Cloudflare API; routing, allowlist RPC, auth, dan rate limit existing dipertahankan.
+- Patch menambahkan 6 RPC website ke allowlist; 3 RPC publik dapat dipanggil tanpa login seperti `public_divisions`.
+- Endpoint baru `POST /api/website/upload` dan `DELETE /api/website/media` dengan verifikasi admin di server (JWT valid + pemanggilan `website_admin_list` dengan device asli klien), validasi Content-Type dan magic bytes, object key acak pada prefix `pengurus/` atau `galeri/`, batas 2 MB, rate limit upload 20/jam per IP.
+- Device dibaca dari header `x-device` (dipakai panel ICTApp) atau query `?device=` sebagai cadangan.
+- Butuh binding R2 `MEDIA` di Worker produksi dan variabel opsional `MEDIA_BASE_URL`.
+
+### Panel ICTApp (`index.html`)
+
+- Menu baru `web` "Konten Website" untuk pelatih dan pengurus; section `#view-web` dengan tab Struktur Organisasi dan Galeri (item + kategori).
+- CRUD lengkap via `website_admin_list/save/delete` dengan `p_expected_updated_at` untuk optimistic locking dan full-replacement `p_data` sesuai kontrak.
+- Upload foto ke `POST /api/website/upload?prefix=pengurus|galeri` dengan header Authorization dan `x-device`.
+- Kompatibilitas perlu diverifikasi: respons upload dibaca dari field `key`/`object_key`/`objectKey` — Worker mengembalikan `key`; `group` harus dipilih konsisten dengan `position_type` karena constraint tabel.
+
+### Website modern (`index-modern.html`, `galeri-modern.html`)
+
+- Grid posisi dan grid galeri kini dirender dinamis dari RPC publik dengan loading, empty, dan error state berisi tombol coba lagi.
+- Filter, pencarian, lightbox, dan navigasi yang sudah ada dipertahankan; interaksi dimigrasikan ke event delegation/DOM live agar bekerja untuk elemen hasil render.
+- Filter kategori galeri dan hero summary dibangun ulang dari `website_public_categories`; kategori tanpa item published tidak ditampilkan.
+- Render DOM memakai `createElement`/`textContent`; URL media divalidasi domain `media.ictclubsmkn2cikbar.web.id`.
+- Catatan lama tentang folder `assets/gallery/` dihapus dari halaman galeri.
+
+### Belum selesai / menunggu pengguna
+
+- [ ] Deploy Worker patch ke produksi; verifikasi binding `MEDIA` dan variabel `MEDIA_BASE_URL` di dashboard sebelum deploy.
+- [ ] Commit dan push ICTApp (`index.html`, dokumen, `worker-patched.js`) serta kedua file modern ke repo website `ictduacikbar.github.io`.
+- [ ] Uji end-to-end setelah deploy: halaman website menampilkan data dari API, panel admin dapat list/save/delete, upload foto menghasilkan object key baru di R2 dan URL media dapat diakses publik.
+- [ ] Konfirmasi aset logo `assets/logos/ICT.png` dan `SMK.png` yang dirujuk kedua halaman modern tetapi tidak ada di folder `assets/logos/` repo website.
+- [ ] Pengujian upload media dan hapus media pada jalur nyata, termasuk file ditolak (tipe salah, >2MB) dan rate limit; pengujian concurrency dua klien pada RPC admin belum pernah dilakukan.
 
 ## Konfirmasi pengguna lanjutan
 

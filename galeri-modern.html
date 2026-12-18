@@ -851,6 +851,56 @@
       font-size: .74rem;
     }
 
+    /* Gallery loading / error state */
+    .gallery-state {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-size: .88rem;
+      text-align: center;
+    }
+
+    .gallery-state i {
+      font-size: 2rem;
+      color: var(--blue);
+    }
+
+    .gallery-state.loading i {
+      animation: gspin 1s linear infinite;
+    }
+
+    @keyframes gspin {
+      to { transform: rotate(360deg); }
+    }
+
+    .gallery-state p {
+      margin: 0;
+    }
+
+    .gallery-state .btn-retry {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 6px;
+      padding: 9px 16px;
+      border: none;
+      border-radius: 13px;
+      background: var(--navy);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .gallery-state .btn-retry:hover {
+      background: var(--blue-dark);
+    }
+
     /* CTA Banner */
     .cta {
       position: relative;
@@ -1614,143 +1664,10 @@
       </section>
 
       <section class="gallery-grid reveal" id="gallery-grid" aria-label="Daftar foto galeri">
-        <!-- Item 1 -->
-        <button class="gallery-card" type="button" data-category="kegiatan" data-label="Kegiatan"
-          data-photo="assets/gallery/pertemuan-perdana.jpg" data-fallback="bi-people-fill"
-          data-date="Awal Periode 2026/2027" data-title="Pertemuan Perdana & Pengenalan Divisi"
-          data-desc="Sesi penyambutan anggota baru bersama pengurus dan ketua divisi untuk mengenal budaya belajar di ICT Club.">
-          <span class="gallery-thumb">
-            <span class="gallery-placeholder" aria-hidden="true">
-              <span class="gallery-placeholder-icon"><i class="bi bi-people-fill"></i></span>
-              <span class="gallery-placeholder-text">Foto kegiatan</span>
-            </span>
-            <img src="assets/gallery/pertemuan-perdana.jpg" alt="Pertemuan Perdana ICT Club" loading="lazy"
-              onerror="this.style.display='none'">
-            <span class="gallery-badge">Kegiatan</span>
-            <span class="gallery-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
-          </span>
-          <span class="gallery-body">
-            <span class="gallery-meta"><i class="bi bi-calendar3"></i> Awal Periode 2026/2027</span>
-            <h2>Pertemuan Perdana &amp; Pengenalan Divisi</h2>
-            <p>Sesi penyambutan anggota baru untuk mengenal alur belajar serta pembagian minat divisi.</p>
-            <span class="gallery-footer-hint">Lihat pratinjau <i class="bi bi-arrow-right-short"></i></span>
-          </span>
-        </button>
-
-        <!-- Item 2 -->
-        <button class="gallery-card" type="button" data-category="programming" data-label="Programming"
-          data-photo="assets/gallery/kelas-web.jpg" data-fallback="bi-code-slash" data-date="Sesi Rutin · Programming"
-          data-title="Workshop Dasar Pengembangan Web"
-          data-desc="Praktik langsung menyusun struktur halaman web modern dengan HTML, CSS, dan logika dasar pemrograman.">
-          <span class="gallery-thumb">
-            <span class="gallery-placeholder" aria-hidden="true">
-              <span class="gallery-placeholder-icon"><i class="bi bi-code-slash"></i></span>
-              <span class="gallery-placeholder-text">Foto kegiatan</span>
-            </span>
-            <img src="assets/gallery/kelas-web.jpg" alt="Workshop Dasar Pengembangan Web" loading="lazy"
-              onerror="this.style.display='none'">
-            <span class="gallery-badge">Programming</span>
-            <span class="gallery-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
-          </span>
-          <span class="gallery-body">
-            <span class="gallery-meta"><i class="bi bi-code-slash"></i> Divisi Programming</span>
-            <h2>Workshop Dasar Pengembangan Web</h2>
-            <p>Praktik langsung membangun struktur halaman web responsif bersama mentor dan anggota.</p>
-            <span class="gallery-footer-hint">Lihat pratinjau <i class="bi bi-arrow-right-short"></i></span>
-          </span>
-        </button>
-
-        <!-- Item 3 -->
-        <button class="gallery-card" type="button" data-category="dkv" data-label="DKV"
-          data-photo="assets/gallery/eksplorasi-dkv.jpg" data-fallback="bi-palette-fill" data-date="Sesi Rutin · DKV"
-          data-title="Eksplorasi Desain Grafis & Identitas Visual"
-          data-desc="Latihan komposisi warna, tipografi, dan pembuatan aset grafis digital untuk publikasi kegiatan sekolah.">
-          <span class="gallery-thumb">
-            <span class="gallery-placeholder" aria-hidden="true">
-              <span class="gallery-placeholder-icon"><i class="bi bi-palette-fill"></i></span>
-              <span class="gallery-placeholder-text">Foto karya</span>
-            </span>
-            <img src="assets/gallery/eksplorasi-dkv.jpg" alt="Eksplorasi Desain Grafis DKV" loading="lazy"
-              onerror="this.style.display='none'">
-            <span class="gallery-badge">DKV</span>
-            <span class="gallery-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
-          </span>
-          <span class="gallery-body">
-            <span class="gallery-meta"><i class="bi bi-palette-fill"></i> Divisi DKV</span>
-            <h2>Eksplorasi Desain Grafis &amp; Visual</h2>
-            <p>Mengolah komposisi warna, tipografi, dan ilustrasi digital untuk kebutuhan media kreatif.</p>
-            <span class="gallery-footer-hint">Lihat pratinjau <i class="bi bi-arrow-right-short"></i></span>
-          </span>
-        </button>
-
-        <!-- Item 4 -->
-        <button class="gallery-card" type="button" data-category="fotografi" data-label="Fotografi"
-          data-photo="assets/gallery/hunting-foto.jpg" data-fallback="bi-camera-fill"
-          data-date="Sesi Praktik · Fotografi" data-title="Hunting Foto & Teknik Pencahayaan"
-          data-desc="Praktik lapangan memahami segitiga eksposur, sudut pengambilan gambar, dan storytelling visual di lingkungan sekolah.">
-          <span class="gallery-thumb">
-            <span class="gallery-placeholder" aria-hidden="true">
-              <span class="gallery-placeholder-icon"><i class="bi bi-camera-fill"></i></span>
-              <span class="gallery-placeholder-text">Foto praktik</span>
-            </span>
-            <img src="assets/gallery/hunting-foto.jpg" alt="Hunting Foto Divisi Fotografi" loading="lazy"
-              onerror="this.style.display='none'">
-            <span class="gallery-badge">Fotografi</span>
-            <span class="gallery-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
-          </span>
-          <span class="gallery-body">
-            <span class="gallery-meta"><i class="bi bi-camera-fill"></i> Divisi Fotografi</span>
-            <h2>Hunting Foto &amp; Teknik Pencahayaan</h2>
-            <p>Praktik lapangan memahami komposisi, sudut pandang kamera, dan pencahayaan alami.</p>
-            <span class="gallery-footer-hint">Lihat pratinjau <i class="bi bi-arrow-right-short"></i></span>
-          </span>
-        </button>
-
-        <!-- Item 5 -->
-        <button class="gallery-card" type="button" data-category="kegiatan" data-label="Kegiatan"
-          data-photo="assets/gallery/kolaborasi-divisi.jpg" data-fallback="bi-controller"
-          data-date="Event Internal · Lintas Divisi" data-title="Tantangan Kolaborasi Lintas Divisi"
-          data-desc="Kegiatan seru yang memadukan kemampuan anggota Programming, DKV, dan Fotografi dalam satu tim proyek.">
-          <span class="gallery-thumb">
-            <span class="gallery-placeholder" aria-hidden="true">
-              <span class="gallery-placeholder-icon"><i class="bi bi-controller"></i></span>
-              <span class="gallery-placeholder-text">Foto kegiatan</span>
-            </span>
-            <img src="assets/gallery/kolaborasi-divisi.jpg" alt="Kolaborasi Lintas Divisi ICT Club" loading="lazy"
-              onerror="this.style.display='none'">
-            <span class="gallery-badge">Kegiatan</span>
-            <span class="gallery-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
-          </span>
-          <span class="gallery-body">
-            <span class="gallery-meta"><i class="bi bi-stars"></i> Lintas Divisi</span>
-            <h2>Tantangan Kolaborasi Lintas Divisi</h2>
-            <p>Kerja sama tim menggabungkan ide desain, dokumentasi foto, dan pengembangan digital.</p>
-            <span class="gallery-footer-hint">Lihat pratinjau <i class="bi bi-arrow-right-short"></i></span>
-          </span>
-        </button>
-
-        <!-- Item 6 -->
-        <button class="gallery-card" type="button" data-category="programming" data-label="Programming"
-          data-photo="assets/gallery/showcase-proyek.jpg" data-fallback="bi-laptop"
-          data-date="Showcase Karya · ICT Club" data-title="Presentasi & Review Proyek Anggota"
-          data-desc="Sesi berbagi hasil karya digital serta diskusi peningkatan fitur dan tampilan antarmuka bersama pengurus.">
-          <span class="gallery-thumb">
-            <span class="gallery-placeholder" aria-hidden="true">
-              <span class="gallery-placeholder-icon"><i class="bi bi-laptop"></i></span>
-              <span class="gallery-placeholder-text">Foto showcase</span>
-            </span>
-            <img src="assets/gallery/showcase-proyek.jpg" alt="Presentasi Proyek Anggota" loading="lazy"
-              onerror="this.style.display='none'">
-            <span class="gallery-badge">Programming</span>
-            <span class="gallery-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
-          </span>
-          <span class="gallery-body">
-            <span class="gallery-meta"><i class="bi bi-laptop"></i> Showcase Karya</span>
-            <h2>Presentasi &amp; Review Proyek Anggota</h2>
-            <p>Berbagi hasil karya aplikasi dan halaman web sekaligus saling memberi masukan konstruktif.</p>
-            <span class="gallery-footer-hint">Lihat pratinjau <i class="bi bi-arrow-right-short"></i></span>
-          </span>
-        </button>
+        <div class="gallery-state loading" id="gallery-state">
+          <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+          <p>Memuat dokumentasi galeri...</p>
+        </div>
       </section>
 
       <div class="empty-state" id="empty-state" role="status" aria-live="polite">
@@ -1761,8 +1678,6 @@
           <i class="bi bi-arrow-counterclockwise"></i> Reset Filter
         </button>
       </div>
-
-      <p class="note">Simpan file gambar pada folder <code>assets/gallery/</code> sesuai nama file agar foto dokumentasi tampil otomatis.</p>
 
       <section class="cta reveal" aria-label="Navigasi kembali ke profil">
         <div>
@@ -1795,7 +1710,7 @@
         <img id="lightbox-img" src="" alt="">
         <div class="lightbox-fallback" id="lightbox-fallback" aria-hidden="true">
           <i class="bi bi-image"></i>
-          <span>Foto belum ditambahkan di assets/gallery/</span>
+          <span>Foto belum tersedia</span>
         </div>
         <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="Foto sebelumnya">
           <i class="bi bi-chevron-left"></i>
@@ -1814,7 +1729,43 @@
   </div>
 
   <script>
-    // Scroll Progress Bar
+    // ─── API Config ───────────────────────────────────────────────────────────
+    const API_BASE = 'https://api.ictclubsmkn2cikbar.web.id';
+    const MEDIA_BASE = 'https://media.ictclubsmkn2cikbar.web.id';
+    const ALLOWED_MEDIA_HOST = 'media.ictclubsmkn2cikbar.web.id';
+
+    function safeMediaUrl(imageKey) {
+      if (!imageKey || typeof imageKey !== 'string') return '';
+      try {
+        const url = new URL(MEDIA_BASE + '/' + imageKey.replace(/^\//, ''));
+        if (url.hostname !== ALLOWED_MEDIA_HOST) return '';
+        return url.href;
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function escAttr(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    const FALLBACK_ICON_MAP = {
+      user: 'bi-person-fill',
+      users: 'bi-people-fill',
+      image: 'bi-image',
+      camera: 'bi-camera-fill'
+    };
+    function mapFallback(key) {
+      return FALLBACK_ICON_MAP[key] || 'bi-image';
+    }
+
+    // ─── Scroll Progress Bar ──────────────────────────────────────────────────
     const scrollProgress = document.getElementById('scroll-progress');
     function updateScrollProgress() {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -1824,7 +1775,7 @@
     window.addEventListener('scroll', updateScrollProgress, { passive: true });
     updateScrollProgress();
 
-    // Mobile Navigation
+    // ─── Mobile Navigation ────────────────────────────────────────────────────
     const navToggle = document.getElementById('nav-toggle');
     const nav = document.getElementById('nav');
 
@@ -1852,7 +1803,7 @@
 
     window.matchMedia('(max-width: 720px)').addEventListener('change', closeNav);
 
-    // Scroll Reveal
+    // ─── Scroll Reveal ────────────────────────────────────────────────────────
     const revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       const revealObserver = new IntersectionObserver(function (entries, obs) {
@@ -1867,11 +1818,8 @@
       revealEls.forEach(function (el) { el.classList.add('in'); });
     }
 
-    // Filter, Search & View Mode
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const quickChips = document.querySelectorAll('[data-quick-filter]');
+    // ─── Shared state ─────────────────────────────────────────────────────────
     const galleryGrid = document.getElementById('gallery-grid');
-    const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
     const filterCount = document.getElementById('filter-count');
     const searchInput = document.getElementById('gallery-search');
     const searchClear = document.getElementById('search-clear');
@@ -1882,17 +1830,23 @@
     let activeCategory = 'all';
     let searchQuery = '';
 
+    function getGalleryCards() {
+      return Array.from(galleryGrid.querySelectorAll('.gallery-card'));
+    }
+
+    // ─── Filter & Search ──────────────────────────────────────────────────────
     function applyGalleryFilters() {
       const q = searchQuery.trim().toLowerCase();
+      const cards = getGalleryCards();
       let visibleTotal = 0;
 
-      galleryCards.forEach(function (card) {
+      cards.forEach(function (card) {
         const matchCat = activeCategory === 'all' || card.dataset.category === activeCategory;
         const searchableText = (
-          card.dataset.title + ' ' +
-          card.dataset.desc + ' ' +
-          card.dataset.label + ' ' +
-          card.dataset.date
+          (card.dataset.title || '') + ' ' +
+          (card.dataset.desc || '') + ' ' +
+          (card.dataset.label || '') + ' ' +
+          (card.dataset.date || '')
         ).toLowerCase();
         const matchSearch = !q || searchableText.indexOf(q) !== -1;
         const match = matchCat && matchSearch;
@@ -1901,33 +1855,35 @@
         if (match) visibleTotal++;
       });
 
-      filterCount.textContent = 'Menampilkan ' + visibleTotal + ' dari ' + galleryCards.length + ' dokumentasi';
+      filterCount.textContent = 'Menampilkan ' + visibleTotal + ' dari ' + cards.length + ' dokumentasi';
       emptyState.classList.toggle('visible', visibleTotal === 0);
       searchClear.classList.toggle('visible', q.length > 0);
     }
 
     function setCategory(category) {
       activeCategory = category;
-      filterBtns.forEach(function (b) {
+      document.querySelectorAll('.filter-btn').forEach(function (b) {
         b.classList.toggle('active', b.dataset.filter === category);
       });
-      quickChips.forEach(function (c) {
+      document.querySelectorAll('[data-quick-filter]').forEach(function (c) {
         c.classList.toggle('active', c.dataset.quickFilter === category);
       });
       applyGalleryFilters();
     }
 
-    filterBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        setCategory(btn.dataset.filter);
-      });
+    // Filter bar buttons (delegated — works for dynamically rebuilt filter bar)
+    document.querySelector('.filter-group').addEventListener('click', function (e) {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      setCategory(btn.dataset.filter);
     });
 
-    quickChips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        setCategory(chip.dataset.quickFilter);
-        document.getElementById('gallery-controls').scrollIntoView({ behavior: 'smooth' });
-      });
+    // Hero summary quick-filter chips
+    document.querySelector('.hero-summary').addEventListener('click', function (e) {
+      const chip = e.target.closest('[data-quick-filter]');
+      if (!chip) return;
+      setCategory(chip.dataset.quickFilter);
+      document.getElementById('gallery-controls').scrollIntoView({ behavior: 'smooth' });
     });
 
     searchInput.addEventListener('input', function () {
@@ -1960,7 +1916,7 @@
       });
     });
 
-    // Lightbox Galeri
+    // ─── Lightbox Galeri ──────────────────────────────────────────────────────
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxFallback = document.getElementById('lightbox-fallback');
@@ -1998,18 +1954,18 @@
       const fallbackIcon = card.dataset.fallback || 'bi-image';
       lightboxImg.style.display = 'block';
       lightboxFallback.style.display = 'none';
-      lightboxImg.src = card.dataset.photo;
-      lightboxImg.alt = card.dataset.title;
+      lightboxImg.src = card.dataset.photo || '';
+      lightboxImg.alt = card.dataset.title || '';
       lightboxImg.onerror = function () {
         lightboxImg.style.display = 'none';
         lightboxFallback.style.display = 'flex';
-        lightboxFallback.innerHTML = '<i class="bi ' + fallbackIcon + '"></i><span>Foto belum tersedia di assets/gallery/</span>';
+        lightboxFallback.innerHTML = '<i class="bi ' + fallbackIcon + '"></i><span>Foto belum tersedia</span>';
       };
 
       lightboxCounter.textContent = (index + 1) + ' / ' + visibleCards.length;
-      lightboxTag.textContent = card.dataset.label + ' · ' + card.dataset.date;
-      lightboxTitle.textContent = card.dataset.title;
-      lightboxDesc.textContent = card.dataset.desc;
+      lightboxTag.textContent = (card.dataset.label || '') + ' · ' + (card.dataset.date || '');
+      lightboxTitle.textContent = card.dataset.title || '';
+      lightboxDesc.textContent = card.dataset.desc || '';
 
       const hasMultiple = visibleCards.length > 1;
       lightboxPrev.style.display = hasMultiple ? 'grid' : 'none';
@@ -2017,17 +1973,17 @@
       renderDots();
     }
 
-    galleryCards.forEach(function (card) {
-      card.addEventListener('click', function () {
-        lastTrigger = card;
-        visibleCards = galleryCards.filter(function (c) { return !c.classList.contains('hidden'); });
-        const idx = visibleCards.indexOf(card);
-        renderLightbox(idx >= 0 ? idx : 0);
-
-        lightbox.classList.add('open');
-        document.body.style.overflow = 'hidden';
-        lightboxClose.focus();
-      });
+    // Gallery card click (delegated — works for dynamically rendered cards)
+    galleryGrid.addEventListener('click', function (e) {
+      const card = e.target.closest('.gallery-card');
+      if (!card) return;
+      lastTrigger = card;
+      visibleCards = getGalleryCards().filter(function (c) { return !c.classList.contains('hidden'); });
+      const idx = visibleCards.indexOf(card);
+      renderLightbox(idx >= 0 ? idx : 0);
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lightboxClose.focus();
     });
 
     lightboxDots.addEventListener('click', function (e) {
@@ -2086,6 +2042,268 @@
         }
       }
     });
+
+    // ─── Build a gallery card DOM element ────────────────────────────────────
+    function buildGalleryCard(item) {
+      const photoUrl = safeMediaUrl(item.thumbnail_key || item.image_key);
+      const fbClass = mapFallback(item.fallback_icon);
+      const categoryKey = item.category_key || '';
+      const categoryName = item.category_name || '';
+      const dateLabel = item.period_text || '';
+      const title = item.card_title || '';
+      const desc = item.card_description || '';
+
+      const btn = document.createElement('button');
+      btn.className = 'gallery-card';
+      btn.type = 'button';
+      btn.setAttribute('data-category', categoryKey);
+      btn.setAttribute('data-label', categoryName);
+      btn.setAttribute('data-photo', safeMediaUrl(item.image_key));
+      btn.setAttribute('data-fallback', fbClass);
+      btn.setAttribute('data-date', dateLabel);
+      btn.setAttribute('data-title', title);
+      btn.setAttribute('data-desc', desc);
+
+      // Thumb
+      const thumbSpan = document.createElement('span');
+      thumbSpan.className = 'gallery-thumb';
+
+      const placeholderSpan = document.createElement('span');
+      placeholderSpan.className = 'gallery-placeholder';
+      placeholderSpan.setAttribute('aria-hidden', 'true');
+
+      const placeholderIcon = document.createElement('span');
+      placeholderIcon.className = 'gallery-placeholder-icon';
+      placeholderIcon.innerHTML = '<i class="bi ' + fbClass + '"></i>';
+      placeholderSpan.appendChild(placeholderIcon);
+
+      const placeholderText = document.createElement('span');
+      placeholderText.className = 'gallery-placeholder-text';
+      placeholderText.textContent = 'Foto kegiatan';
+      placeholderSpan.appendChild(placeholderText);
+      thumbSpan.appendChild(placeholderSpan);
+
+      if (photoUrl) {
+        const img = document.createElement('img');
+        img.src = photoUrl;
+        img.alt = item.image_alt || title || '';
+        img.loading = 'lazy';
+        img.onerror = function () { this.style.display = 'none'; };
+        thumbSpan.appendChild(img);
+      }
+
+      const badgeSpan = document.createElement('span');
+      badgeSpan.className = 'gallery-badge';
+      badgeSpan.textContent = categoryName;
+      thumbSpan.appendChild(badgeSpan);
+
+      const zoomSpan = document.createElement('span');
+      zoomSpan.className = 'gallery-zoom';
+      zoomSpan.setAttribute('aria-hidden', 'true');
+      zoomSpan.innerHTML = '<i class="bi bi-arrows-fullscreen"></i>';
+      thumbSpan.appendChild(zoomSpan);
+      btn.appendChild(thumbSpan);
+
+      // Body
+      const bodySpan = document.createElement('span');
+      bodySpan.className = 'gallery-body';
+
+      const metaSpan = document.createElement('span');
+      metaSpan.className = 'gallery-meta';
+      metaSpan.innerHTML = '<i class="bi bi-calendar3"></i> ';
+      metaSpan.appendChild(document.createTextNode(dateLabel));
+      bodySpan.appendChild(metaSpan);
+
+      const h2 = document.createElement('h2');
+      h2.textContent = title;
+      bodySpan.appendChild(h2);
+
+      const p = document.createElement('p');
+      p.textContent = desc;
+      bodySpan.appendChild(p);
+
+      const hintSpan = document.createElement('span');
+      hintSpan.className = 'gallery-footer-hint';
+      hintSpan.innerHTML = 'Lihat pratinjau <i class="bi bi-arrow-right-short"></i>';
+      bodySpan.appendChild(hintSpan);
+
+      btn.appendChild(bodySpan);
+      return btn;
+    }
+
+    const CATEGORY_ICON_MAP = {
+      kegiatan: 'bi-people-fill',
+      programming: 'bi-code-slash',
+      dkv: 'bi-palette-fill',
+      fotografi: 'bi-camera-fill'
+    };
+
+    // ─── Render categories into filter bar & hero summary ─────────────────────
+    function renderCategories(categories, galleryItems) {
+      // Count items per category
+      const counts = {};
+      let total = 0;
+      galleryItems.forEach(function (item) {
+        const k = item.category_key || '';
+        counts[k] = (counts[k] || 0) + 1;
+        total++;
+      });
+
+      // ── Filter bar ──
+      const filterGroup = document.querySelector('.filter-group[role="group"]');
+      if (filterGroup) {
+        filterGroup.innerHTML = '';
+
+        const allBtn = document.createElement('button');
+        allBtn.className = 'filter-btn active';
+        allBtn.type = 'button';
+        allBtn.setAttribute('data-filter', 'all');
+        allBtn.innerHTML = 'Semua <span class="filter-pill-count">' + total + '</span>';
+        filterGroup.appendChild(allBtn);
+
+        categories.forEach(function (rawCat) {
+          const cat = { key: rawCat.key || rawCat.category_key || '', name: rawCat.name || rawCat.category_name || '', icon: rawCat.icon || '' };
+          const cnt = counts[cat.key] || 0;
+          if (cnt === 0) return;
+          const btn = document.createElement('button');
+          btn.className = 'filter-btn';
+          btn.type = 'button';
+          btn.setAttribute('data-filter', cat.key);
+          const label = document.createTextNode(cat.name + ' ');
+          btn.appendChild(label);
+          const countSpan = document.createElement('span');
+          countSpan.className = 'filter-pill-count';
+          countSpan.textContent = cnt;
+          btn.appendChild(countSpan);
+          filterGroup.appendChild(btn);
+        });
+      }
+
+      // ── Hero summary card ──
+      const heroSummary = document.querySelector('.hero-summary');
+      if (heroSummary) {
+        const titleEl = heroSummary.querySelector('.summary-title span');
+        if (titleEl) titleEl.textContent = total + ' Arsip';
+
+        const summaryGrid = heroSummary.querySelector('.summary-grid');
+        if (summaryGrid) {
+          summaryGrid.innerHTML = '';
+
+          const allChip = document.createElement('button');
+          allChip.className = 'summary-chip active';
+          allChip.type = 'button';
+          allChip.setAttribute('data-quick-filter', 'all');
+          allChip.innerHTML =
+            '<span class="summary-chip-left"><i class="bi bi-grid-fill"></i> Semua</span>' +
+            '<span class="summary-chip-count">' + total + '</span>';
+          summaryGrid.appendChild(allChip);
+
+          const activeCats = categories
+            .map(function (rawCat) { return { key: rawCat.key || rawCat.category_key || '', name: rawCat.name || rawCat.category_name || '', icon: rawCat.icon || '' }; })
+            .filter(function (cat) { return (counts[cat.key] || 0) > 0; });
+          activeCats.forEach(function (cat, idx) {
+            const chip = document.createElement('button');
+            chip.className = 'summary-chip';
+            chip.type = 'button';
+            chip.setAttribute('data-quick-filter', cat.key);
+            if (idx === activeCats.length - 1 && (activeCats.length % 2) === 0) {
+              chip.style.gridColumn = '1 / -1';
+            }
+            const iconClass = CATEGORY_ICON_MAP[cat.key] || cat.icon || 'bi-tag';
+            chip.innerHTML =
+              '<span class="summary-chip-left"><i class="bi ' + iconClass + '"></i> ' + escAttr(cat.name) + '</span>' +
+              '<span class="summary-chip-count">' + (counts[cat.key] || 0) + '</span>';
+            summaryGrid.appendChild(chip);
+          });
+        }
+      }
+
+      // ── filter-count initial text ──
+      filterCount.textContent = 'Menampilkan ' + total + ' dari ' + total + ' dokumentasi';
+    }
+
+    // ─── Render gallery items ─────────────────────────────────────────────────
+    function renderGallery(items) {
+      galleryGrid.innerHTML = '';
+
+      if (!items || items.length === 0) {
+        const state = document.createElement('div');
+        state.className = 'gallery-state';
+        state.innerHTML = '<i class="bi bi-images" aria-hidden="true"></i><p>Belum ada dokumentasi tersedia.</p>';
+        galleryGrid.appendChild(state);
+        filterCount.textContent = 'Menampilkan 0 dokumentasi';
+        return;
+      }
+
+      items.forEach(function (item) {
+        galleryGrid.appendChild(buildGalleryCard(item));
+      });
+
+      filterCount.textContent = 'Menampilkan ' + items.length + ' dari ' + items.length + ' dokumentasi';
+    }
+
+    // ─── Error state ──────────────────────────────────────────────────────────
+    function showGalleryError() {
+      galleryGrid.innerHTML = '';
+      const state = document.createElement('div');
+      state.className = 'gallery-state';
+      state.id = 'gallery-state';
+      state.innerHTML =
+        '<i class="bi bi-exclamation-triangle" aria-hidden="true"></i>' +
+        '<p>Gagal memuat galeri. Periksa koneksi internet Anda.</p>';
+      const retryBtn = document.createElement('button');
+      retryBtn.className = 'btn-retry';
+      retryBtn.type = 'button';
+      retryBtn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Coba lagi';
+      retryBtn.addEventListener('click', fetchGallery);
+      state.appendChild(retryBtn);
+      galleryGrid.appendChild(state);
+      filterCount.textContent = '';
+    }
+
+    // ─── Fetch both gallery & categories in parallel ──────────────────────────
+    function fetchGallery() {
+      galleryGrid.innerHTML =
+        '<div class="gallery-state loading" id="gallery-state">' +
+        '<i class="bi bi-arrow-clockwise" aria-hidden="true"></i>' +
+        '<p>Memuat dokumentasi galeri...</p>' +
+        '</div>';
+      filterCount.textContent = '';
+
+      Promise.all([
+        fetch(API_BASE + '/rest/v1/rpc/website_public_gallery', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }),
+        fetch(API_BASE + '/rest/v1/rpc/website_public_categories', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+      ])
+        .then(function (results) {
+          const galleryItems = Array.isArray(results[0]) ? results[0] : [];
+          const categories = Array.isArray(results[1]) ? results[1] : [];
+          renderCategories(categories, galleryItems);
+          renderGallery(galleryItems);
+          // Reset filter state to match freshly rendered cards
+          activeCategory = 'all';
+          searchQuery = '';
+          applyGalleryFilters();
+        })
+        .catch(function () {
+          showGalleryError();
+        });
+    }
+
+    fetchGallery();
   </script>
 </body>
 
