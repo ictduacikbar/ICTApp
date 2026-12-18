@@ -20,7 +20,8 @@
 const PLACEHOLDER = 'public-anon-key-placeholder';
 const RPC_ALLOW = new Set(['activate_registration', 'add_event_members', 'change_password', 'claim_device', 'close_gate', 'course_detail', 'delete_assignment', 'delete_course', 'delete_division', 'delete_event', 'delete_item', 'delete_meeting', 'delete_notifications', 'do_absen', 'event_candidates', 'event_choice', 'event_detail', 'events_range', 'get_state', 'grade_submission', 'group_by_divisi', 'group_games', 'list_attendance', 'list_courses', 'list_divisions', 'list_events', 'list_members', 'list_notifications', 'list_registrations', 'list_submissions', 'list_unpaid', 'live_status', 'mark_meeting_done', 'mark_notifications_read', 'meeting_detail', 'member_action', 'my_bills', 'my_grades', 'open_gate', 'pay_bill', 'public_divisions', 'remove_event_member', 'report', 'report_kehadiran', 'review_course', 'review_event', 'review_meeting', 'review_registration', 'save_assignment', 'save_course', 'save_division', 'save_event', 'save_item', 'save_meeting', 'save_member', 'set_divisi', 'submit_assignment', 'submit_registration',
   // PATCH: RPC website dinamis (6 fungsi) — dipanggil dari ICTApp (admin) maupun website publik.
-  'website_public_positions', 'website_public_gallery', 'website_public_categories', 'website_admin_list', 'website_admin_save', 'website_admin_delete']);
+  'website_public_positions', 'website_public_gallery', 'website_public_categories', 'website_admin_list', 'website_admin_save', 'website_admin_delete',
+  'voting_list', 'voting_detail', 'voting_save', 'voting_cast', 'voting_close', 'voting_delete', 'voting_named_ballots']);
 const RPC_PUBLIC = new Set(['public_divisions', 'submit_registration',
   // PATCH: RPC website publik — boleh tanpa login, seperti public_divisions.
   'website_public_positions', 'website_public_gallery', 'website_public_categories']);

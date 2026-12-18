@@ -1363,12 +1363,12 @@
     async function doForce() { const d = await rpc('change_password', { p_old: $('#fa').value, p_new: $('#fb').value }, 'Password diganti'); if (d) { S.user.mustChange = false; closeM() } }
 
     /* ---- Shell: header, menu samping, kalender, menu cepat ---- */
-    const M = { home: ['Beranda', 'house'], ntf: ['Notifikasi', 'bell'], hadir: ['Hadir & Kas', 'cash-coin'], grp: ['Kelompok', 'people'], lap: ['Laporan Kas', 'graph-up'], rh: ['Laporan Hadir', 'calendar-check'], usr: ['Anggota', 'person-lines-fill'], reg: ['Pendaftaran', 'person-plus'], kas: ['Kas Saya', 'wallet2'], evt: ['Event', 'calendar-event'], krs: ['Kursus', 'mortarboard'], nil: ['Nilai', 'award'], web: ['Konten Website', 'globe'], akun: ['Akun', 'person-circle'] };
-    const ROLEMENU = { pelatih: ['home', 'ntf', 'evt', 'krs', 'hadir', 'grp', 'lap', 'rh', 'usr', 'reg', 'web', 'akun'], pengurus: ['home', 'ntf', 'evt', 'krs', 'nil', 'hadir', 'grp', 'lap', 'rh', 'usr', 'reg', 'kas', 'web', 'akun'], peserta: ['home', 'ntf', 'evt', 'krs', 'nil', 'kas', 'akun'] };
+    const M = { home: ['Beranda', 'house'], ntf: ['Notifikasi', 'bell'], hadir: ['Hadir & Kas', 'cash-coin'], grp: ['Kelompok', 'people'], lap: ['Laporan Kas', 'graph-up'], rh: ['Laporan Hadir', 'calendar-check'], usr: ['Anggota', 'person-lines-fill'], reg: ['Pendaftaran', 'person-plus'], kas: ['Kas Saya', 'wallet2'], evt: ['Event', 'calendar-event'], krs: ['Kursus', 'mortarboard'], voting: ['Voting', 'check2-square'], nil: ['Nilai', 'award'], web: ['Konten Website', 'globe'], akun: ['Akun', 'person-circle'] };
+    const ROLEMENU = { pelatih: ['home', 'ntf', 'evt', 'krs', 'voting', 'hadir', 'grp', 'lap', 'rh', 'usr', 'reg', 'web', 'akun'], pengurus: ['home', 'ntf', 'evt', 'krs', 'voting', 'nil', 'hadir', 'grp', 'lap', 'rh', 'usr', 'reg', 'kas', 'web', 'akun'], peserta: ['home', 'ntf', 'evt', 'krs', 'voting', 'nil', 'kas', 'akun'] };
     const bdg = k => (k === 'reg' ? S.notif : k === 'evt' ? S.notifEvt : k === 'ntf' ? S.unread : 0) || 0;
     function shell() {
       const u = S.user, st = u.role !== 'peserta';
-      const nav = ROLEMENU[u.role].map(k => `<button data-k="${k}" onclick="drw(0);go('${k}')"><i class="bi bi-${M[k][1]}"></i><span>${M[k][0]}</span>${bdg(k) > 0 ? `<span class="badge bg-warning text-dark ms-auto">${bdg(k)}</span>` : ''}</button>`).join('');
+      const nav = ROLEMENU[u.role].filter(k => k !== 'voting' || VOTING_ENABLED).map(k => `<button data-k="${k}" onclick="drw(0);go('${k}')"><i class="bi bi-${M[k][1]}"></i><span>${M[k][0]}</span>${bdg(k) > 0 ? `<span class="badge bg-warning text-dark ms-auto">${bdg(k)}</span>` : ''}</button>`).join('');
       $('#app').innerHTML = `<div class="shell">
         <aside class="desk-side">
           <div class="desk-brand"><img class="desk-brand-mark" src="assets/app-icons/icon-192.png" alt="ICTApp" width="42" height="42"><div><strong>ICT CLUB</strong><small>Management System</small></div></div>
@@ -1386,6 +1386,9 @@
     }
     const drw = o => $('#drw').classList.toggle('on', !!o);
     function go(k) {
+      if (k === 'voting' && !VOTING_ENABLED) return;
+      votingListGeneration++;
+      if (tab === 'voting') closeM();
       const title = M[k]?.[0] || 'ICT Club';
       if ($('#loader-title')) $('#loader-title').textContent = 'Memuat ' + title;
       if ($('#loader-message')) $('#loader-message').textContent = 'Menyiapkan data halaman, mohon tunggu.';
@@ -1393,7 +1396,112 @@
       document.querySelectorAll('button[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === k));
       $('#top').innerHTML = h ? `<div class="prof"><div class="av">${esc((u.nama.trim()[0] || '?').toUpperCase())}</div><div class="flex-fill"><div class="fw-bold">${esc(u.nama)}</div><div class="small">${esc(u.divisi || u.role)}</div></div><button class="ib" onclick="go('akun')"><i class="bi bi-pencil-square"></i></button></div><div class="band"></div>` : '';
       $('#main').classList.toggle('flat', !h); window.scrollTo(0, 0);
-      ({ ntf: vNtf, home: vHome, hadir: vHadir, grp: vGrp, kas: vKas, lap: vLap, rh: vRh, usr: vUsr, reg: vReg, evt: vEvt, krs: vKrs, nil: vNil, web: vWeb, akun: vAkun })[k]($('#main'))
+      ({ ntf: vNtf, home: vHome, hadir: vHadir, grp: vGrp, kas: vKas, lap: vLap, rh: vRh, usr: vUsr, reg: vReg, evt: vEvt, krs: vKrs, voting: vVoting, nil: vNil, web: vWeb, akun: vAkun })[k]($('#main'))
+    }
+    /* Voting menggunakan RPC draft; tidak menyimpan pilihan pemilih di perangkat. */
+    const VOTING_ENABLED = true;
+    let votingOffset = 0, votingNamedOffset = 0, votingDetail = null, votingListGeneration = 0;
+    const votingCurrent = (session, overlay) => VOTING_ENABLED && S === session && tab === 'voting' && $('#ov') === overlay && overlay?.isConnected;
+    const votingManager = () => VOTING_ENABLED && tab === 'voting' && S && ['pengurus', 'pelatih'].includes(S.user.role);
+    const votingDate = x => { const d = new Date(x); return Number.isNaN(d.getTime()) ? '-' : d.toLocaleString('id-ID'); };
+    const votingLocalDate = x => { const d = new Date(x); if (Number.isNaN(d.getTime())) return ''; const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+    async function vVoting(m) {
+      if (!VOTING_ENABLED || !S) return;
+      const generation = ++votingListGeneration, session = S;
+      m.innerHTML = '<p class="text-secondary">Memuat voting…</p>';
+      const d = await rpc('voting_list', { p_limit: 50, p_offset: votingOffset });
+      if (generation !== votingListGeneration || S !== session || tab !== 'voting' || m !== $('#main')) return;
+      if (!Array.isArray(d)) { m.innerHTML = `<p class="text-secondary">Voting tidak dapat dimuat. Periksa ketersediaan fitur lalu coba lagi.</p><button class="btn btn-outline-secondary" onclick="vVoting($('#main'))">Coba lagi</button>${votingOffset ? '<button class="btn btn-outline-secondary ms-2" onclick="votingPage(-1)">Sebelumnya</button>' : ''}`; return; }
+      m.innerHTML = `<h5 class="fw-bold">Voting</h5><p class="small text-secondary">Mode bernama dan rahasia sama-sama menyimpan hubungan pemilih dan pilihan di database; operator dan cadangan dapat mengaksesnya. Hasil langsung dapat memungkinkan dugaan pada kelompok kecil.</p>${votingManager() ? '<button class="btn btn-success mb-3" onclick="votingForm()">Buat voting</button>' : ''}${d.map(x => `<div class="card card-body mb-2"><b>${esc(x.question)}</b><div class="small text-secondary">${esc(votingDate(x.starts_at))} – ${esc(votingDate(x.ends_at))}</div><button class="btn btn-outline-success mt-2" onclick="votingOpen(${Number(x.id)})">Lihat detail</button></div>`).join('') || '<p class="text-secondary">Tidak ada voting pada halaman ini.</p>'}<div class="d-flex gap-2 mt-3">${votingOffset ? '<button class="btn btn-outline-secondary" onclick="votingPage(-1)">Sebelumnya</button>' : ''}${d.length === 50 ? '<button class="btn btn-outline-secondary" onclick="votingPage(1)">Berikutnya</button>' : ''}</div>`;
+    }
+    function votingPage(n) { votingOffset = Math.max(0, votingOffset + n * 50); vVoting($('#main')); }
+    async function votingOpen(id) {
+      if (!VOTING_ENABLED || !S || tab !== 'voting') return;
+      votingDetail = null;
+      votingNamedOffset = 0;
+      modal('<p class="text-secondary">Memuat detail voting…</p><button class="btn btn-outline-secondary w-100" onclick="closeM()">Batal</button>');
+      const session = S, overlay = $('#ov');
+      const d = await rpc('voting_detail', { p_id: id });
+      if (!votingCurrent(session, overlay)) return;
+      if (!d) { overlay.querySelector('.card').innerHTML = `<p class="text-secondary">Detail voting tidak dapat dimuat.</p><button class="btn btn-outline-secondary w-100" onclick="votingOpen(${Number(id)})">Coba lagi</button><button class="btn btn-outline-secondary w-100 mt-2" onclick="closeM()">Kembali</button>`; return; }
+      votingDetail = d;
+      const status = { open: 'Terbuka', scheduled: 'Terjadwal', closed: 'Ditutup' }[d.status] || '-';
+      modal(`<h5>${esc(d.question)}</h5><p class="small text-secondary">${status} · ${esc(votingDate(d.starts_at))} – ${esc(votingDate(d.ends_at))}<br>Maksimal ${Number(d.max_choices)} pilihan.</p><p class="small text-secondary">Mode: ${d.privacy_mode === 'bernama' ? 'Bernama' : d.privacy_mode === 'rahasia' ? 'Rahasia' : 'Tidak diketahui'}. Pilihan Anda ditampilkan kembali; pengiriman baru mengganti seluruh suara sebelumnya. Pada mode bernama, pengurus dan pelatih dapat melihat pilihan setiap pemilih saat hasil tersedia. Mode rahasia tidak menyediakan detail tersebut. Operator database dan cadangan dapat menghubungkan pemilih dengan pilihan.</p><fieldset ${d.status === 'open' ? '' : 'disabled'}><legend class="small fw-semibold">Pilihan</legend>${(d.options || []).map(o => `<div class="form-check mb-2"><input class="form-check-input voting-choice" type="checkbox" id="vo-${Number(o.id)}" value="${Number(o.id)}" ${Array.isArray(d.my_options) && d.my_options.includes(o.id) ? 'checked' : ''}><label class="form-check-label" for="vo-${Number(o.id)}">${esc(o.label)}</label>${o.count !== null && o.count !== undefined ? ` <span class="text-secondary small">(${esc(o.count)} suara)</span>` : ''}</div>`).join('')}</fieldset>${d.options?.some(o => o.count !== null && o.count !== undefined) ? '<p class="small text-secondary">Hasil agregat; pada kelompok kecil hasil dapat memungkinkan dugaan pilihan individu.</p>' : '<p class="small text-secondary">Hasil belum tersedia.</p>'}${votingManager() && d.privacy_mode === 'bernama' && d.options?.some(o => o.count !== null && o.count !== undefined) ? '<div id="voting-named" class="mt-3"><button class="btn btn-outline-secondary w-100" onclick="votingNamedPage(0)">Lihat detail pemilih</button></div>' : ''}${d.status === 'open' ? '<button class="btn btn-success w-100 mt-2" onclick="votingCast()">Kirim pilihan</button>' : ''}${votingManager() && !d.has_votes && d.status !== 'closed' ? '<button class="btn btn-outline-success w-100 mt-2" onclick="votingForm(votingDetail)">Ubah voting</button>' : ''}${votingManager() && d.status === 'open' ? '<button class="btn btn-outline-secondary w-100 mt-2" onclick="votingClose()">Tutup voting sekarang</button>' : ''}${votingManager() ? '<button class="btn btn-outline-danger w-100 mt-2" onclick="votingDelete()">Hapus voting</button>' : ''}<button class="btn btn-outline-secondary w-100 mt-2" onclick="closeM()">Kembali</button>`);
+    }
+    async function votingNamedPage(offset) {
+      const d = votingDetail, session = S, overlay = $('#ov');
+      if (!votingCurrent(session, overlay) || !votingManager() || !d || d.privacy_mode !== 'bernama' || !d.options?.some(o => o.count !== null && o.count !== undefined) || !Number.isSafeInteger(offset)) return;
+      const target = overlay.querySelector('#voting-named');
+      if (!target) return;
+      offset = Math.max(0, offset);
+      target.innerHTML = '<p class="small text-secondary">Memuat detail pemilih…</p>';
+      const request = Symbol(); target._votingRequest = request;
+      const rows = await rpc('voting_named_ballots', { p_id: d.id, p_limit: 50, p_offset: offset });
+      if (!votingCurrent(session, overlay) || votingDetail !== d || !target.isConnected || target._votingRequest !== request) return;
+      if (!Array.isArray(rows)) {
+        target.innerHTML = `<p class="small text-danger">Detail pemilih tidak dapat dimuat. Hasil mungkin sudah tidak tersedia.</p><button class="btn btn-outline-secondary" onclick="votingNamedPage(${offset})">Coba lagi</button>${votingNamedOffset ? `<button class="btn btn-outline-secondary ms-2" onclick="votingNamedPage(${Math.max(0, votingNamedOffset - 50)})">Sebelumnya</button>` : ''}`;
+        return;
+      }
+      votingNamedOffset = offset;
+      target.innerHTML = `<h6>Detail pemilih bernama</h6><p class="small text-secondary">Nama dan pilihan pemilih hanya tersedia untuk pengurus dan pelatih.</p>${rows.map(row => `<div class="border rounded p-2 mb-2"><div class="small">${esc(row.nama || 'Nama tidak tersedia')} (${esc(row.voter_id)})</div><div>${esc((Array.isArray(row.options) ? row.options : []).map(id => d.options.find(o => String(o.id) === String(id))?.label ?? `Pilihan ${id}`).join(', ') || '-')}</div></div>`).join('') || '<p class="small text-secondary">Tidak ada pemilih pada halaman ini.</p>'}<div class="d-flex gap-2">${offset ? `<button class="btn btn-outline-secondary" onclick="votingNamedPage(${Math.max(0, offset - 50)})">Sebelumnya</button>` : ''}${rows.length === 50 ? `<button class="btn btn-outline-secondary" onclick="votingNamedPage(${offset + 50})">Berikutnya</button>` : ''}</div>`;
+    }
+    function votingForm(d) {
+      if (!votingManager() || (d && (d !== votingDetail || !votingCurrent(S, $('#ov'))))) return;
+      modal(`<h5>${d ? 'Ubah' : 'Buat'} voting</h5>${lbl('Pertanyaan')}<input id="vq" class="form-control" maxlength="500" value="${esc(d?.question || '')}">${lbl('Pilihan (satu per baris, 2–20 pilihan)')}<textarea id="vopts" class="form-control" rows="5">${esc(d ? d.options.map(o => o.label).join('\n') : '')}</textarea>${lbl('Mulai (waktu perangkat)')}<input id="vstart" class="form-control" type="datetime-local" value="${esc(d ? votingLocalDate(d.starts_at) : '')}">${lbl('Selesai (waktu perangkat)')}<input id="vend" class="form-control" type="datetime-local" value="${esc(d ? votingLocalDate(d.ends_at) : '')}">${lbl('Maksimal pilihan')}<input id="vmax" class="form-control" type="number" min="1" max="20" value="${d ? Number(d.max_choices) : 1}">${lbl('Mode privasi')}<select id="vprivacy" class="form-select" onchange="votingPrivacyChanged()"><option value="rahasia" ${d?.privacy_mode === 'rahasia' ? 'selected' : ''}>Rahasia</option><option value="bernama" ${d?.privacy_mode === 'bernama' ? 'selected' : ''}>Bernama</option></select><p class="small text-secondary mt-2">Pada mode bernama, pengurus dan pelatih dapat melihat identitas dan pilihan pemilih saat hasil tersedia. Mode rahasia tidak menampilkan detail tersebut lewat aplikasi dan hasilnya baru tersedia setelah voting ditutup. Identitas dan pilihan tetap tersimpan bersama di database dan cadangan; rahasia bukan anonim.</p><div class="form-check mt-3"><input id="vlive" class="form-check-input" type="checkbox" ${d?.privacy_mode === 'bernama' && d.results_live ? 'checked' : ''} ${d?.privacy_mode === 'bernama' ? '' : 'disabled'}><label class="form-check-label" for="vlive">Tampilkan hasil langsung (hanya mode bernama)</label></div><p class="small text-secondary">Hasil langsung dapat memungkinkan dugaan pilihan individu, terutama dalam kelompok kecil. Voting hanya dapat diubah sebelum suara pertama.</p><button class="btn btn-success w-100" onclick="votingSave(${d ? Number(d.id) : 'null'})">Simpan</button><button class="btn btn-outline-secondary w-100 mt-2" onclick="closeM()">Batal</button>`);
+    }
+    function votingPrivacyChanged() {
+      const live = $('#vlive'), secret = $('#vprivacy').value !== 'bernama';
+      live.disabled = secret;
+      if (secret) live.checked = false;
+    }
+    async function votingSave(id) {
+      if (!votingManager() || !votingCurrent(S, $('#ov')) || !$('#vq')) return;
+      const question = $('#vq').value.trim(), options = $('#vopts').value.split(/\r?\n/).map(x => x.trim()), start = new Date($('#vstart').value), end = new Date($('#vend').value), max = Number($('#vmax').value);
+      if (!question || question.length > 500 || options.length < 2 || options.length > 20 || options.some(x => !x || x.length > 200) || new Set(options).size !== options.length || !Number.isInteger(max) || max < 1 || max > options.length || !Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || start >= end || end <= new Date()) return toast('Periksa pertanyaan, pilihan, batas pilihan, dan waktu voting.', 1);
+      const session = S, overlay = $('#ov');
+      if (overlay.dataset.votingSaving) return;
+      overlay.dataset.votingSaving = '1';
+      const button = overlay.querySelector('button[onclick^="votingSave("]');
+      if (button) button.disabled = true;
+      try {
+        const d = await rpc('voting_save', { p_id: id, p_question: question, p_options: options, p_starts_at: start.toISOString(), p_ends_at: end.toISOString(), p_max_choices: max, p_privacy_mode: $('#vprivacy').value, p_results_live: $('#vprivacy').value === 'bernama' && $('#vlive').checked });
+        if (d != null && votingCurrent(session, overlay)) { closeM(); toast('Voting disimpan'); vVoting($('#main')); }
+      } finally {
+        delete overlay.dataset.votingSaving;
+        if (button) button.disabled = false;
+      }
+    }
+    async function votingMutation(fn, args, success) {
+      if (!votingCurrent(S, $('#ov'))) return false;
+      busy(1, 'Memproses voting…');
+      try {
+        const { error } = await sb.rpc(fn, { p_device: dev, ...args });
+        if (error) { if (error.message === 'AUTH' || error.message === 'DEVICE') { await sb.auth.signOut(); logoutLocal('Sesi atau perangkat tidak lagi berlaku. Silakan login ulang.'); } else toast(fn === 'voting_cast' && /conflict|versi|version/i.test(error.message || '') ? 'Pilihan telah berubah. Muat ulang detail voting sebelum mengirim lagi.' : error.message, 1); return false; }
+        toast(success); return true;
+      } catch (_) { toast('Terjadi kendala koneksi. Silakan coba lagi.', 1); return false; }
+      finally { busy(0); }
+    }
+    async function votingCast() {
+      if (!votingCurrent(S, $('#ov')) || !votingDetail || votingDetail.status !== 'open') return;
+      const d = votingDetail;
+      if (d.my_version !== null && (!Number.isSafeInteger(d.my_version) || d.my_version < 0)) return toast('Versi pilihan tidak valid. Muat ulang detail voting sebelum mengirim.', 1);
+      const options = [...$('#ov').querySelectorAll('.voting-choice:checked')].map(x => Number(x.value));
+      if (!options.length || options.length > votingDetail.max_choices) return toast('Pilih minimal satu dan tidak melebihi batas pilihan.', 1);
+      if (!confirm('Kirim pilihan? Ini akan mengganti seluruh suara Anda sebelumnya.')) return;
+      const id = d.id, session = S, overlay = $('#ov');
+      if (await votingMutation('voting_cast', { p_id: id, p_options: options, p_expected_version: d.my_version }, 'Pilihan dikirim') && votingCurrent(session, overlay)) votingOpen(id);
+    }
+    async function votingClose() {
+      if (!votingManager() || !votingDetail || !confirm('Tutup voting sekarang? Suara tidak dapat dikirim lagi.')) return;
+      const id = votingDetail.id, session = S, overlay = $('#ov');
+      if (await votingMutation('voting_close', { p_id: id }, 'Voting ditutup') && votingCurrent(session, overlay)) votingOpen(id);
+    }
+    async function votingDelete() {
+      if (!votingManager() || !votingDetail) return;
+      const d = votingDetail;
+      if (!confirm((d.has_votes ? 'Hapus voting beserta seluruh suara dari database aktif?' : 'Hapus voting dari database aktif?') + '\n\nTindakan ini tidak dapat dibatalkan dari aplikasi. Salinan pada backup atau log mungkin tetap ada sesuai kebijakan retensi dan tidak dihapus oleh tindakan ini.')) return;
+      const session = S, overlay = $('#ov');
+      if (await votingMutation('voting_delete', { p_id: d.id, p_confirm_votes: !!d.has_votes }, 'Voting dihapus') && votingCurrent(session, overlay)) { closeM(); votingDetail = null; vVoting($('#main')); }
     }
     let cy = null, cmn = 0;
     const BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -1437,7 +1545,7 @@
       };
       return '<svg viewBox="0 0 64 64" aria-hidden="true">' + (icons[k] || icons.usr) + '</svg>';
     };
-    const menuCard = () => '<div class="card card-body mb-3 menu-card"><div class="qm">' + ROLEMENU[S.user.role].filter(k => k !== 'home' && k !== 'akun').map(k => '<button onclick="go(\'' + k + '\')"><span class="qc">' + menuIcon(k) + '</span><span class="menu-label">' + M[k][0] + '</span></button>').join('') + '</div></div>';
+    const menuCard = () => '<div class="card card-body mb-3 menu-card"><div class="qm">' + ROLEMENU[S.user.role].filter(k => k !== 'home' && k !== 'akun' && (k !== 'voting' || VOTING_ENABLED)).map(k => '<button onclick="go(\'' + k + '\')"><span class="qc">' + menuIcon(k) + '</span><span class="menu-label">' + M[k][0] + '</span></button>').join('') + '</div></div>';
 
     function applyBadges() { const m = { reg: S.notif, evt: S.notifEvt, ntf: S.unread }; document.querySelectorAll('button[data-k]').forEach(b => { const n = m[b.dataset.k] || 0; let x = b.querySelector('.badge'); if (n > 0) { if (!x) { x = document.createElement('span'); x.className = 'badge bg-warning text-dark ms-auto'; b.appendChild(x) } x.textContent = n } else if (x) x.remove() }); const bell = document.querySelector('.hdr > .ib'); if (bell) { let d = bell.querySelector('.dot'); if (S.unread > 0) { if (!d) { d = document.createElement('span'); d.className = 'dot'; bell.appendChild(d) } d.textContent = S.unread } else if (d) d.remove() } }
     async function refreshNotif() { const d = await rpc('get_state'); if (d) { setS(d); applyBadges() } }

@@ -193,6 +193,26 @@ test('proxy RPC publik meneruskan request dan membatasi respons', async () => {
   assert.equal(res.headers.get('access-control-allow-origin'), 'https://app.invalid');
 });
 
+test('tujuh RPC voting diteruskan dengan identitas dan body; metode lain ditolak', async () => {
+  const f = fixture();
+  const names = ['voting_list', 'voting_detail', 'voting_save', 'voting_cast', 'voting_close', 'voting_delete', 'voting_named_ballots'];
+  const body = JSON.stringify({ p_device: 'device-1', p_id: 42 });
+  for (const name of names) {
+    const path = '/rest/v1/rpc/' + name;
+    const res = await run(path, { method: 'POST', headers: f.headers, body }, f.env);
+    assert.equal(res.status, 200, name);
+    const call = calls.at(-1);
+    assert.equal(call.url, 'https://supabase.invalid' + path);
+    assert.equal(call.method, 'POST');
+    assert.equal(call.body, body);
+    assert.equal(call.headers.get('authorization'), token);
+    assert.equal(call.headers.get('apikey'), 'test-key');
+    const rejected = await run(path, { method: 'GET', headers: f.headers }, f.env);
+    assert.equal(rejected.status, 404, name);
+  }
+  assert.equal(calls.length, names.length);
+});
+
 test('proxy menolak endpoint tidak diizinkan dan origin asing tanpa fetch', async () => {
   const f = fixture();
   let res = await run('/rest/v1/private_table', { headers: f.headers }, f.env);
