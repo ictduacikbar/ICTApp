@@ -1,4 +1,4 @@
-// Run locally: node --test test-worker-patched.local.cjs
+// Run from repo root: node --test tests/test-worker-patched.local.cjs
 const { test, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { readFile } = require('node:fs/promises');
@@ -19,7 +19,7 @@ globalThis.fetch = async (url, options) => {
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
 after(() => { globalThis.fetch = originalFetch; globalThis.crypto = originalCrypto; });
 
-const workerPromise = readFile(require('node:path').join(__dirname, 'worker-patched.js'), 'utf8')
+const workerPromise = readFile(require('node:path').join(__dirname, '..', 'scripts', 'worker-patched.js'), 'utf8')
   .then(source => import('data:text/javascript;base64,' + Buffer.from(source).toString('base64')))
   .then(module => module.default);
 const token = 'Bearer x.' + Buffer.from(JSON.stringify({ sub: 'test-user', exp: Math.floor(Date.now() / 1000) + 3600 })).toString('base64url') + '.x';

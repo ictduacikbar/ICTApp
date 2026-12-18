@@ -4,7 +4,7 @@ Dokumen ini mencatat progres dan riwayat pekerjaan berdasarkan konfirmasi dalam 
 
 ## Konteks
 
-Fitur yang direncanakan adalah pengelolaan struktur organisasi dan galeri website melalui ICTApp, dengan metadata di Supabase dan media di Cloudflare R2. Lihat `HANDOFF-WEBSITE-DINAMIS.md` dan `rancangan-website-dinamis.md` untuk konteks, batasan, dan rencana lengkap. Handoff harus dijadikan acuan saat ada perbedaan dengan rancangan lama.
+Fitur yang direncanakan adalah pengelolaan struktur organisasi dan galeri website melalui ICTApp, dengan metadata di Supabase dan media di Cloudflare R2. Lihat `HANDOFF-WEBSITE-DINAMIS.md` di folder yang sama dan `rancangan-website-dinamis.md` untuk konteks, batasan, dan rencana lengkap. Handoff harus dijadikan acuan saat ada perbedaan dengan rancangan lama.
 
 ## Fase 0 — Persiapan infrastruktur
 
@@ -66,7 +66,7 @@ RPC 002 sudah diterapkan di produksi; skrip rollback 002 belum terbukti diuji. R
 ## Tahapan berikutnya
 
 - [x] Inventarisasi awal checkout ICTApp, halaman website modern yang tersedia, rancangan, dan backup fungsi SQL.
-- [x] Pemeriksaan read-only awal schema, helper, RLS dan grant Supabase live selesai berdasarkan laporan pengguna `laporan-audit-readonly-supabase-ictapp.md`; cakupan terbatas sesuai laporan.
+- [x] Pemeriksaan read-only awal schema, helper, RLS dan grant Supabase live selesai berdasarkan laporan pengguna `../reports/laporan-audit-readonly-supabase-ictapp.md`; cakupan terbatas sesuai laporan.
 - [ ] Verifikasi repo/deployment website publik dan asetnya, konfigurasi Worker aktual, serta detail Supabase yang belum tercakup sebelum implementasi.
 - [x] Susun draft kontrak data di `KONTRAK-DATA-WEBSITE-DINAMIS.md`; keputusan pengguna dan review masih diperlukan.
 - [x] Migration tabel `sql/website_dinamis_001_tables.sql` sudah dijalankan di produksi; tabel, constraint, index, dan kategori awal ditemukan. Laporan verifikasi `laporan-verifikasi-migration-001-ictapp.md` tersedia.
@@ -142,7 +142,7 @@ RPC 002 sudah diterapkan di produksi; skrip rollback 002 belum terbukti diuji. R
 
 **Status: draft kode selesai di repo; belum di-deploy.** Tiga komponen dikerjakan paralel dan sudah direview silang sebagian.
 
-### Worker (`worker-patched.js`)
+### Worker (`scripts/worker-patched.js`)
 
 - Source Worker produksi `broad-haze-5cda` diambil langsung via Cloudflare API; routing, allowlist RPC, auth, dan rate limit existing dipertahankan.
 - Patch menambahkan 6 RPC website ke allowlist; 3 RPC publik dapat dipanggil tanpa login seperti `public_divisions`.
@@ -168,7 +168,7 @@ RPC 002 sudah diterapkan di produksi; skrip rollback 002 belum terbukti diuji. R
 ### Belum selesai / menunggu pengguna
 
 - [ ] Deploy Worker patch ke produksi; verifikasi binding `MEDIA` dan variabel `MEDIA_BASE_URL` di dashboard sebelum deploy.
-- [ ] Commit dan push ICTApp (`index.html`, dokumen, `worker-patched.js`) serta kedua file modern ke repo website `ictduacikbar.github.io`.
+- [x] Commit dan push ICTApp (`index.html`, dokumen, `worker-patched.js`) dilakukan. Path terbaru `scripts/worker-patched.js`. Penerapan kedua file modern ke repo website `ictduacikbar.github.io` merupakan langkah terpisah.
 - [ ] Uji end-to-end setelah deploy: halaman website menampilkan data dari API, panel admin dapat list/save/delete, upload foto menghasilkan object key baru di R2 dan URL media dapat diakses publik.
 - [ ] Konfirmasi aset logo `assets/logos/ICT.png` dan `SMK.png` yang dirujuk kedua halaman modern tetapi tidak ada di folder `assets/logos/` repo website.
 - [ ] Pengujian upload media dan hapus media pada jalur nyata, termasuk file ditolak (tipe salah, >2MB) dan rate limit; pengujian concurrency dua klien pada RPC admin belum pernah dilakukan.
@@ -176,7 +176,7 @@ RPC 002 sudah diterapkan di produksi; skrip rollback 002 belum terbukti diuji. R
 ## Cleanup media — status terbaru
 
 - Endpoint hapus Worker dinonaktifkan sementara pada versi `5f9eeeb4-8e41-429b-84d1-bb14cf658ffd`; upload dan metadata tidak dihapus. Versi Worker lama dapat mengaktifkan kembali hapus yang tidak aman.
-- Cleanup manual, masa tunggu minimal 24 jam, dan pembatasan pada objek yang terbukti dikelola ICTApp disepakati. Registry, audit, proteksi race dan panel kandidat belum siap produksi. Lihat `RENCANA-CLEANUP-MEDIA.md` dan `RENCANA-UJI-CLEANUP-MEDIA.md`.
+- Cleanup manual, masa tunggu minimal 24 jam, dan pembatasan pada objek yang terbukti dikelola ICTApp disepakati. Registry, audit, proteksi race dan panel kandidat belum siap produksi. Lihat `../cleanup/RENCANA-CLEANUP-MEDIA.md` dan `../cleanup/RENCANA-UJI-CLEANUP-MEDIA.md`.
 - Enam tanggal galeri diisi berdasarkan estimasi, bukan bukti tanggal kegiatan; jangan anggap sebagai tanggal terverifikasi. Tidak ada objek R2 yang dihapus untuk cleanup.
 
 ## Konfirmasi pengguna lanjutan

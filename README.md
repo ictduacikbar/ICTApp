@@ -38,8 +38,11 @@ Voting mendukung mode **bernama** dan **rahasia**. Pada mode bernama, pengurus d
 - Proxy API dan media: Cloudflare Worker serta R2.
 - `index-modern.html` dan `galeri-modern.html`: salinan halaman modern website publik yang terkait integrasi konten dinamis.
 - `sql/`: skrip dan draft database. **File berlabel draft atau rollback tidak boleh dijalankan tanpa review, backup, dan persetujuan.**
+- `scripts/`: source kerja Worker yang berkaitan dengan deployment.
+- `tests/`: pengujian lokal berbasis mock. Jalankan dari root repo, misalnya `node --test tests/test-voting.local.cjs tests/test-worker-patched.local.cjs`.
+- `docs/`: dokumentasi aplikasi, pengembangan, laporan audit, serta rencana website, voting, dan cleanup media.
 
-Dokumentasi tambahan tersedia di `DOKUMENTASI-SCAN.md`, `SUPABASE-FUNCTIONS.md`, `PROGRES-WEBSITE-DINAMIS.md`, dan `RANCANGAN-VOTING-ICTAPP.md`.
+Dokumentasi tambahan tersedia di `docs/DOKUMENTASI-SCAN.md`, `docs/SUPABASE-FUNCTIONS.md`, `docs/website/PROGRES-WEBSITE-DINAMIS.md`, dan `docs/voting/RANCANGAN-VOTING-ICTAPP.md`.
 
 ## Pengembangan
 

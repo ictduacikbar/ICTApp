@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 
-const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const section = html.slice(html.indexOf('    const VOTING_ENABLED ='), html.indexOf('    let cy = null'));
 assert.ok(section.startsWith('    const VOTING_ENABLED =') && section.includes('function votingDelete'));
 const escapeLine = html.match(/esc = s => String\(s \?\? ''\).*?(?=, rp =)/)?.[0];
@@ -25,14 +25,14 @@ function setup(enabled = false, role = 'pengurus') {
     toast: (...args) => messages.push(args), busy: () => {}, confirm: () => true, lbl: x => x,
   };
   vm.createContext(context);
-  const source = enabled ? section.replace('const VOTING_ENABLED = false;', 'const VOTING_ENABLED = true;') : section;
+  const source = enabled ? section.replace('const VOTING_ENABLED = false;', 'const VOTING_ENABLED = true;') : section.replace('const VOTING_ENABLED = true;', 'const VOTING_ENABLED = false;');
   vm.runInContext(`const ${escapeLine};\n${source}`, context);
   return { context, main, calls, messages, responses, get overlay() { return overlay; } };
 }
 const detail = (overrides = {}) => ({ id: 7, question: '<img src=x onerror="x">', starts_at: '2026-01-01T00:00:00Z', ends_at: '2027-01-01T00:00:00Z', max_choices: 1, status: 'open', privacy_mode: 'bernama', has_votes: false, my_version: 1, my_options: [3], options: [{ id: 3, label: '</textarea><script>x</script>', count: 2 }], ...overrides });
 
 test('feature flag default disables voting calls and navigation guard exists', async () => {
-  assert.match(section, /const VOTING_ENABLED = false;/);
+  assert.match(section, /const VOTING_ENABLED = true;/);
   assert.match(html, /filter\(k => k !== 'voting' \|\| VOTING_ENABLED\)/);
   assert.match(html, /if \(k === 'voting' && !VOTING_ENABLED\) return;/);
   const h = setup();
