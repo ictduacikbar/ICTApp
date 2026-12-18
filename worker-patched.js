@@ -4,7 +4,7 @@
  * Perubahan pada patch ini (ditandai komentar "PATCH:"):
  *   1. RPC website ditambahkan ke RPC_ALLOW (6 fungsi) dan RPC_PUBLIC (3 fungsi publik).
  *   2. Endpoint upload media  : POST   /api/website/upload   (JWT + device + role pengurus/pelatih, R2 binding MEDIA).
- *   3. Endpoint hapus media   : DELETE /api/website/media    (JWT + device, key divalidasi regex ketat).
+ *   3. Endpoint hapus media   : DELETE /api/website/media    ditolak sementara (503) sampai lifecycle cleanup siap.
  *   4. Rate limit upload khusus: maksimum 20 upload per IP per jam (selain batas umum yang sudah ada).
  *
  * Variabel (Settings > Variables and Secrets) — sama seperti versi produksi sebelumnya:
@@ -99,7 +99,7 @@ export default {
     const origin = request.headers.get('Origin') || '';
     const cors = {
       'Access-Control-Allow-Origin': cfg.origins.length ? (cfg.origins.includes(origin) ? origin : cfg.origins[0]) : '*', 'Vary': 'Origin',
-      'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info, prefer, accept-profile, content-profile, x-supabase-api-version',
+      'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info, x-device, prefer, accept-profile, content-profile, x-supabase-api-version',
       'Access-Control-Allow-Methods': 'POST, GET, DELETE, OPTIONS', 'Access-Control-Max-Age': '86400'
     };
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
@@ -157,15 +157,8 @@ export default {
         return json({ key, url: cfg.mediaBase + '/' + key }, 200, cors);
       }
 
-      // PATCH: DELETE /api/website/media — body JSON {"key": "pengurus/xxx.jpg"}.
-      if (request.method !== 'DELETE') return json({ message: 'Not found' }, 404, cors);
-      let key = '';
-      try { key = String((JSON.parse(await request.text()) || {}).key || '') } catch (e) { return json({ message: 'Body JSON tidak valid.' }, 400, cors) }
-      // PATCH: hanya prefix pengurus/ atau galeri/ dan format key ketat yang boleh dihapus —
-      // endpoint ini tidak dapat dipakai menghapus path R2 arbitrer.
-      if (!MEDIA_KEY_RE.test(key)) return json({ message: 'Key media tidak valid.' }, 400, cors);
-      await env.MEDIA.delete(key);
-      return new Response(null, { status: 204, headers: cors });
+      // Penghapusan media ditangguhkan sampai pemeriksaan referensi dan race tersedia.
+      return json({ message: 'Penghapusan media sementara dinonaktifkan.' }, 503, cors);
     }
 
     const rpc = path.startsWith('/rest/v1/rpc/') ? path.slice('/rest/v1/rpc/'.length) : null;

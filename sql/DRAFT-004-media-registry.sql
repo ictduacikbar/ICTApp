@@ -1,0 +1,68 @@
+-- DRAFT RANCANGAN SAJA: BUKAN MIGRASI, JANGAN JALANKAN ATAU DEPLOY.
+-- Tidak ada SQL executable dalam file ini. Implementasi cleanup belum aman:
+-- 002 menulis dan menghapus referensi tanpa protokol registry, dan semua
+-- penulis istimewa serta konsumen di luar website belum dapat dibuktikan.
+-- Migration produksi 004 mengubah constraint media menjadi pengurus/ dan
+-- galeri/; file 001 lokal menggambarkan skema awal. Jangan menganggap prefix
+-- sebagai bukti kepemilikan. Periksa ulang skema aktual sebelum implementasi.
+--
+-- Usulan model (nama dan tipe masih perlu review):
+-- * registry: key unik server-generated yang tidak pernah digunakan kembali,
+--   pemilik, status pending/ready/failed/deleting/deleted, ukuran terverifikasi,
+--   timestamps upload, mulai tidak terpakai dan klaim, identitas klaim unik.
+--   Tidak ada backfill otomatis; key legacy tidak memenuhi syarat cleanup.
+-- * audit append-only terpisah: key, identitas operator tepercaya, klaim,
+--   waktu, aksi dan hasil per item; jangan menyimpan token/device/secret.
+-- * hak akses default tertutup; autentikasi JWT/device dan role diverifikasi
+--   pada setiap operasi; batasi operasi internal ke identitas backend tepercaya.
+--   Klaim bukan izin publik untuk melakukan penghapusan langsung pada bucket.
+-- * upload: reservasi sebelum put, identitas key dan generasi objek tidak boleh
+--   dipakai ulang; konfirmasi hanya setelah keberadaan dan metadata dibuktikan.
+--   Definisikan rekonsiliasi pending/failed dan put yang hasilnya tidak pasti;
+--   jangan memulai cleanup selagi upload/retry masih dapat menulis objek.
+-- * saat konfirmasi ready tanpa referensi, mulai waktu tidak terpakai hanya
+--   setelah upload selesai dan tidak ada retry yang dapat menulis key itu.
+--   Setelah referensi terakhir hilang, mulai ulang waktu dengan clock server;
+--   referensi baru menghapus timestamp tersebut. NULL berarti tidak layak.
+-- * Semua penulis referensi, termasuk 002, operasi multi-row dan privileged,
+--   wajib mematuhi protokol yang sama atau dibatasi haknya. Sertakan positions
+--   image_key, gallery image_key dan thumbnail_key, draft dan published.
+--   Kunci key lama dan baru secara deterministik; definisikan urutan bersama
+--   dengan lock baris konten, multiple rows dan claim agar tidak deadlock.
+--   Tangani nilai yang sama di beberapa kolom/baris, NULL dan legacy secara
+--   benar; jangan mengandalkan ref_count tanpa rekonsiliasi/invarian teruji.
+--   Registrasi bersamaan dengan referensi legacy harus ditutup; jangan adopsi.
+-- * Candidate dan claim memeriksa bukti kepemilikan, status ready, ukuran,
+--   tidak ada referensi aktual dan minimal 24 jam sejak terakhir tak terpakai.
+--   Claim mengunci registry, lalu memeriksa ulang dalam transaksi dengan
+--   snapshot/isolation yang sesuai setelah menunggu lock; uji dua koneksi.
+--   Set deleting sebelum commit; setiap penambahan referensi menolak deleting
+--   dan deleted. Batch mengunci dalam urutan deterministik; hasil per key.
+-- * Worker hanya menghapus key yang telah diklaim dan diautorisasi. Catat
+--   hasil; sukses menjadi deleted. Timeout/crash tetap deleting sampai
+--   rekonsiliasi atau retry idempoten terotorisasi. Tidak kembali ke ready
+--   jika hasil R2 belum pasti. Database dan R2 bukan transaksi atomik.
+-- * Larang penggunaan eksternal berdasarkan kebijakan yang terverifikasi;
+--   pencarian tiga kolom saja tidak membuktikan tidak ada konsumen lain.
+--
+-- Rollback operasional: hentikan kandidat/claim/upload baru dan semua worker
+-- penghapus, tunggu operasi in-flight dan konfirmasi berhenti; inventarisasi
+-- serta rekonsiliasi semua deleting, termasuk hasil R2 yang tidak pasti.
+-- Pertahankan registry, audit, tombstone dan guard untuk key deleting/deleted;
+-- jangan kembalikan penulis lama sebelum aman dari referensi ke objek terhapus.
+-- Backup/restore objek adalah prosedur terpisah; rollback SQL tidak memulihkan
+-- R2. Tidak ada DROP/CASCADE dalam rancangan ini. Urutan rollback final harus
+-- ditentukan setelah implementasi dan dependensi serta hak akses diaudit.
+--
+-- Rencana pengujian: hanya database Supabase dan bucket uji terisolasi,
+-- fixture sintetis, tanpa produksi. Verifikasi privilege/RLS, JWT/device,
+-- role dan akses backend; legacy dan referensi seluruh kolom/status publik;
+-- key ganda pada beberapa kolom/baris; usia 24 jam tepat dan reset; upload
+-- gagal/timeout/retry dan yatim; ukuran tidak diketahui; klaim batch campuran;
+-- audit bebas secret; crash sebelum/sesudah R2 delete, retry dan rekonsiliasi;
+-- backup/restore dan rollback tanpa kehilangan audit atau membuka guard.
+-- Jalankan transaksi dua koneksi pada setiap jalur tulis dan urutan commit:
+-- tambah/hapus/ganti referensi versus claim, dua claim, multi-row berlawanan,
+-- serta privileged writer. Pastikan tidak ada objek terhapus yang dirujuk,
+-- deadlock ditangani dengan retry aman, dan perilaku isolasi terverifikasi.
+-- Uji regresi RPC existing dan inspeksi semua grant, trigger dan bypass.

@@ -31,7 +31,7 @@ Fitur yang direncanakan adalah pengelolaan struktur organisasi dan galeri websit
 
 ## Fase 1 — Database dan RPC
 
-**Status: selesai pada 18 Desember 2026.** Migration tabel 001, trigger versi 003, dan RPC 002 telah diterapkan di produksi dan diverifikasi langsung melalui MCP Supabase.
+**Status: implementasi database diterapkan; verifikasi menyeluruh belum selesai.** Migration tabel 001, trigger versi 003, dan RPC 002 telah diterapkan di produksi. Pemeriksaan katalog dan smoke test baca sebagai postgres tidak membuktikan seluruh akses JWT, concurrency, atau rollback.
 
 ### Selesai
 
@@ -61,7 +61,7 @@ Fitur yang direncanakan adalah pengelolaan struktur organisasi dan galeri websit
 5. [ ] Isi data awal posisi dan item galeri setelah aset diverifikasi.
 6. [ ] Lanjut ke fase 2: perubahan Worker dan panel pengelolaan ICTApp.
 
-Migration RPC `sql/website_dinamis_002_rpc.sql` dan rollback-nya **belum dijalankan maupun diuji**. Rollback tabel 001 menghapus metadata; jangan menjalankannya tanpa backup dan review.
+RPC 002 sudah diterapkan di produksi; skrip rollback 002 belum terbukti diuji. Rollback tabel 001 menghapus metadata; jangan menjalankannya tanpa backup dan review.
 
 ## Tahapan berikutnya
 
@@ -136,7 +136,7 @@ Migration RPC `sql/website_dinamis_002_rpc.sql` dan rollback-nya **belum dijalan
 
 - [x] Isi data awal: 7 posisi pengurus (nama, jabatan, quote, motto, image key `pengurus/*.jpg`) dan 6 item galeri beserta period text, dari checkout repo website; tanggal galeri berupa estimasi karena HTML hanya menyimpan teks periode, dapat dikoreksi lewat panel admin.
 - [x] Migration 004 memperbarui constraint `image_key`/`thumbnail_key` agar menerima prefix R2 aktual `pengurus/` dan `galeri/`.
-- [x] Pengguna mengonfirmasi seluruh RPC sudah diuji melalui jalur HTTP dengan hasil sesuai harapan, dan seluruh foto pengurus/galeri sudah diunggah ke R2 dengan object key sesuai path website.
+- Pengguna melaporkan pengujian integrasi lulus. Cakupan rinci matriks RPC/JWT/concurrency dan kesesuaian setiap foto R2 belum didokumentasikan secara terverifikasi.
 
 ## Fase 2 — Worker, panel admin, dan website dinamis
 
@@ -172,6 +172,12 @@ Migration RPC `sql/website_dinamis_002_rpc.sql` dan rollback-nya **belum dijalan
 - [ ] Uji end-to-end setelah deploy: halaman website menampilkan data dari API, panel admin dapat list/save/delete, upload foto menghasilkan object key baru di R2 dan URL media dapat diakses publik.
 - [ ] Konfirmasi aset logo `assets/logos/ICT.png` dan `SMK.png` yang dirujuk kedua halaman modern tetapi tidak ada di folder `assets/logos/` repo website.
 - [ ] Pengujian upload media dan hapus media pada jalur nyata, termasuk file ditolak (tipe salah, >2MB) dan rate limit; pengujian concurrency dua klien pada RPC admin belum pernah dilakukan.
+
+## Cleanup media — status terbaru
+
+- Endpoint hapus Worker dinonaktifkan sementara pada versi `5f9eeeb4-8e41-429b-84d1-bb14cf658ffd`; upload dan metadata tidak dihapus. Versi Worker lama dapat mengaktifkan kembali hapus yang tidak aman.
+- Cleanup manual, masa tunggu minimal 24 jam, dan pembatasan pada objek yang terbukti dikelola ICTApp disepakati. Registry, audit, proteksi race dan panel kandidat belum siap produksi. Lihat `RENCANA-CLEANUP-MEDIA.md` dan `RENCANA-UJI-CLEANUP-MEDIA.md`.
+- Enam tanggal galeri diisi berdasarkan estimasi, bukan bukti tanggal kegiatan; jangan anggap sebagai tanggal terverifikasi. Tidak ada objek R2 yang dihapus untuk cleanup.
 
 ## Konfirmasi pengguna lanjutan
 
