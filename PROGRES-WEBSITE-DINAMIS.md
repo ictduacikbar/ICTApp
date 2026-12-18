@@ -121,6 +121,12 @@ Migration RPC `sql/website_dinamis_002_rpc.sql` dan rollback-nya **belum dijalan
 - Security Advisor melaporkan fungsi dengan search_path mutable dan fungsi SECURITY DEFINER yang dapat dipanggil role API. Temuan ini tidak otomatis berarti celah; audit fungsi dan akses yang dimaksud secara terpisah. Lihat https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable dan https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable.
 - **Fase 1 belum selesai:** siapkan Supabase uji terisolasi dan fixture sintetis; uji matriks ACL/JWT/device, operasi dan concurrency, rollback dan restore, lalu minta persetujuan deployment setelah backup terverifikasi. Tidak ada perubahan database produksi pada review ini.
 
+## Konfirmasi pengguna lanjutan
+
+- Pengguna memilih memakai produksi karena tidak memiliki lingkungan dev, meminta skrip rollback untuk setiap perubahan, dan menyetujui full replacement, pagination, proteksi versi melalui draft trigger 003, serta operasi yang sudah lolos otorisasi dapat selesai saat akses dicabut.
+- Pengguna menyatakan backup yang pernah diuji pemulihannya belum tersedia dan menyetujui pemeriksaan produksi read-only serta smoke test baca menggunakan MCP Supabase. Pilihan memakai produksi tidak membuktikan pengujian terisolasi atau pemulihan backup; rollback skema tidak memulihkan data yang berubah.
+- Pemeriksaan read-only MCP menemukan tiga tabel website dan tidak menemukan fungsi `website_*` di schema public/private; tidak ada branch Supabase yang terdaftar. Riwayat migration Supabase tidak mencatat 001, walaupun tabel ada; asal penerapan tidak disimpulkan. Tidak ada migrasi baru yang diterapkan pada pemeriksaan ini.
+
 ## Riwayat
 
 - **Sampai 5 Desember 2026:** Persiapan R2, domain media, CORS, dan binding produksi dikonfirmasi pengguna. ICTApp dites setelah penambahan binding. Pengujian Worker sementara berhasil menulis, membaca, dan menghapus file tes di R2. Pembersihan resource tes, pemantauan biaya, dan verifikasi binding produksi masih belum dikonfirmasi.

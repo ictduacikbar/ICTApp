@@ -121,13 +121,13 @@ BEGIN
     CASE p_resource
     WHEN 'categories' THEN
         SELECT coalesce(jsonb_agg(to_jsonb(c) ORDER BY c.name COLLATE "C", c.id), '[]'::jsonb)
-        INTO result FROM (SELECT * FROM public.website_gallery_categories ORDER BY name COLLATE "C", id LIMIT p_limit OFFSET p_offset) c;
+        INTO result FROM (SELECT id, key, name, created_at, updated_at FROM public.website_gallery_categories ORDER BY name COLLATE "C", id LIMIT p_limit OFFSET p_offset) c;
     WHEN 'positions' THEN
         SELECT coalesce(jsonb_agg(to_jsonb(p) ORDER BY p.id), '[]'::jsonb)
-        INTO result FROM (SELECT * FROM public.website_organization_positions ORDER BY id LIMIT p_limit OFFSET p_offset) p;
+        INTO result FROM (SELECT id, key, "group", position_type, names, card_title, detail_title, badge, quote, motto, image_key, image_alt, fallback_icon, division_key, is_published, created_at, updated_at FROM public.website_organization_positions ORDER BY id LIMIT p_limit OFFSET p_offset) p;
     WHEN 'gallery' THEN
         SELECT coalesce(jsonb_agg(to_jsonb(g) ORDER BY g.gallery_date DESC, g.created_at DESC, g.id DESC), '[]'::jsonb)
-        INTO result FROM (SELECT * FROM public.website_gallery_items ORDER BY gallery_date DESC, created_at DESC, id DESC LIMIT p_limit OFFSET p_offset) g;
+        INTO result FROM (SELECT id, gallery_date, category_id, period_text, card_title, card_description, detail_title, detail_description, image_key, thumbnail_key, image_alt, fallback_icon, is_published, created_at, updated_at FROM public.website_gallery_items ORDER BY gallery_date DESC, created_at DESC, id DESC LIMIT p_limit OFFSET p_offset) g;
     ELSE RAISE EXCEPTION 'Resource tidak valid' USING ERRCODE = '22023';
     END CASE;
     RETURN result;
@@ -161,10 +161,10 @@ BEGIN
         END IF;
         c := jsonb_populate_record(NULL::public.website_gallery_categories, p_data);
         IF p_id IS NULL THEN
-            INSERT INTO public.website_gallery_categories (key, name) VALUES (c.key, c.name) RETURNING to_jsonb(website_gallery_categories.*) INTO result;
+            INSERT INTO public.website_gallery_categories (key, name) VALUES (c.key, c.name) RETURNING jsonb_build_object('id', website_gallery_categories.id, 'key', website_gallery_categories.key, 'name', website_gallery_categories.name, 'created_at', website_gallery_categories.created_at, 'updated_at', website_gallery_categories.updated_at) INTO result;
         ELSE
             UPDATE public.website_gallery_categories SET key = c.key, name = c.name, updated_at = greatest(clock_timestamp(), updated_at + interval '1 microsecond')
-            WHERE id = p_id AND updated_at = p_expected_updated_at RETURNING to_jsonb(website_gallery_categories.*) INTO result;
+            WHERE id = p_id AND updated_at = p_expected_updated_at RETURNING jsonb_build_object('id', website_gallery_categories.id, 'key', website_gallery_categories.key, 'name', website_gallery_categories.name, 'created_at', website_gallery_categories.created_at, 'updated_at', website_gallery_categories.updated_at) INTO result;
         END IF;
     WHEN 'positions' THEN
         IF p_data - ARRAY['key','group','position_type','names','card_title','detail_title','badge','quote','motto','image_key','image_alt','fallback_icon','division_key','is_published'] <> '{}'::jsonb
@@ -178,10 +178,10 @@ BEGIN
         IF p_id IS NULL THEN
             INSERT INTO public.website_organization_positions (key, "group", position_type, names, card_title, detail_title, badge, quote, motto, image_key, image_alt, fallback_icon, division_key, is_published)
             VALUES (p.key, p."group", p.position_type, p.names, p.card_title, p.detail_title, p.badge, p.quote, p.motto, p.image_key, p.image_alt, p.fallback_icon, p.division_key, p.is_published)
-            RETURNING to_jsonb(website_organization_positions.*) INTO result;
+            RETURNING jsonb_build_object('id', website_organization_positions.id, 'key', website_organization_positions.key, 'group', website_organization_positions."group", 'position_type', website_organization_positions.position_type, 'names', website_organization_positions.names, 'card_title', website_organization_positions.card_title, 'detail_title', website_organization_positions.detail_title, 'badge', website_organization_positions.badge, 'quote', website_organization_positions.quote, 'motto', website_organization_positions.motto, 'image_key', website_organization_positions.image_key, 'image_alt', website_organization_positions.image_alt, 'fallback_icon', website_organization_positions.fallback_icon, 'division_key', website_organization_positions.division_key, 'is_published', website_organization_positions.is_published, 'created_at', website_organization_positions.created_at, 'updated_at', website_organization_positions.updated_at) INTO result;
         ELSE
             UPDATE public.website_organization_positions SET key=p.key, "group"=p."group", position_type=p.position_type, names=p.names, card_title=p.card_title, detail_title=p.detail_title, badge=p.badge, quote=p.quote, motto=p.motto, image_key=p.image_key, image_alt=p.image_alt, fallback_icon=p.fallback_icon, division_key=p.division_key, is_published=p.is_published, updated_at=greatest(clock_timestamp(), updated_at + interval '1 microsecond')
-            WHERE id=p_id AND updated_at=p_expected_updated_at RETURNING to_jsonb(website_organization_positions.*) INTO result;
+            WHERE id=p_id AND updated_at=p_expected_updated_at RETURNING jsonb_build_object('id', website_organization_positions.id, 'key', website_organization_positions.key, 'group', website_organization_positions."group", 'position_type', website_organization_positions.position_type, 'names', website_organization_positions.names, 'card_title', website_organization_positions.card_title, 'detail_title', website_organization_positions.detail_title, 'badge', website_organization_positions.badge, 'quote', website_organization_positions.quote, 'motto', website_organization_positions.motto, 'image_key', website_organization_positions.image_key, 'image_alt', website_organization_positions.image_alt, 'fallback_icon', website_organization_positions.fallback_icon, 'division_key', website_organization_positions.division_key, 'is_published', website_organization_positions.is_published, 'created_at', website_organization_positions.created_at, 'updated_at', website_organization_positions.updated_at) INTO result;
         END IF;
     WHEN 'gallery' THEN
         IF p_data - ARRAY['gallery_date','category_id','period_text','card_title','card_description','detail_title','detail_description','image_key','thumbnail_key','image_alt','fallback_icon','is_published'] <> '{}'::jsonb
@@ -192,10 +192,10 @@ BEGIN
         IF p_id IS NULL THEN
             INSERT INTO public.website_gallery_items (gallery_date, category_id, period_text, card_title, card_description, detail_title, detail_description, image_key, thumbnail_key, image_alt, fallback_icon, is_published)
             VALUES (g.gallery_date, g.category_id, g.period_text, g.card_title, g.card_description, g.detail_title, g.detail_description, g.image_key, g.thumbnail_key, g.image_alt, g.fallback_icon, g.is_published)
-            RETURNING to_jsonb(website_gallery_items.*) INTO result;
+            RETURNING jsonb_build_object('id', website_gallery_items.id, 'gallery_date', website_gallery_items.gallery_date, 'category_id', website_gallery_items.category_id, 'period_text', website_gallery_items.period_text, 'card_title', website_gallery_items.card_title, 'card_description', website_gallery_items.card_description, 'detail_title', website_gallery_items.detail_title, 'detail_description', website_gallery_items.detail_description, 'image_key', website_gallery_items.image_key, 'thumbnail_key', website_gallery_items.thumbnail_key, 'image_alt', website_gallery_items.image_alt, 'fallback_icon', website_gallery_items.fallback_icon, 'is_published', website_gallery_items.is_published, 'created_at', website_gallery_items.created_at, 'updated_at', website_gallery_items.updated_at) INTO result;
         ELSE
             UPDATE public.website_gallery_items SET gallery_date=g.gallery_date, category_id=g.category_id, period_text=g.period_text, card_title=g.card_title, card_description=g.card_description, detail_title=g.detail_title, detail_description=g.detail_description, image_key=g.image_key, thumbnail_key=g.thumbnail_key, image_alt=g.image_alt, fallback_icon=g.fallback_icon, is_published=g.is_published, updated_at=greatest(clock_timestamp(), updated_at + interval '1 microsecond')
-            WHERE id=p_id AND updated_at=p_expected_updated_at RETURNING to_jsonb(website_gallery_items.*) INTO result;
+            WHERE id=p_id AND updated_at=p_expected_updated_at RETURNING jsonb_build_object('id', website_gallery_items.id, 'gallery_date', website_gallery_items.gallery_date, 'category_id', website_gallery_items.category_id, 'period_text', website_gallery_items.period_text, 'card_title', website_gallery_items.card_title, 'card_description', website_gallery_items.card_description, 'detail_title', website_gallery_items.detail_title, 'detail_description', website_gallery_items.detail_description, 'image_key', website_gallery_items.image_key, 'thumbnail_key', website_gallery_items.thumbnail_key, 'image_alt', website_gallery_items.image_alt, 'fallback_icon', website_gallery_items.fallback_icon, 'is_published', website_gallery_items.is_published, 'created_at', website_gallery_items.created_at, 'updated_at', website_gallery_items.updated_at) INTO result;
         END IF;
     ELSE RAISE EXCEPTION 'Resource tidak valid' USING ERRCODE = '22023';
     END CASE;
